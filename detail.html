@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soft Green Oversized T-Shirt - Treadwear.co</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Fonts & Custom Styles -->
+    <link rel="stylesheet" href="css/font.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        :root {
+            --tw-bg: #101415;
+            --tw-card: #15191b;
+            --tw-border: rgba(255, 255, 255, 0.12);
+            --tw-accent: #ffffff;
+        }
+
+        body {
+            background-color: var(--tw-bg);
+            color: #f1f5f9;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Navbar link hover */
+        .nav-link-tw {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: opacity 0.2s ease;
+        }
+        .nav-link-tw:hover {
+            opacity: 0.75;
+            color: #ffffff;
+        }
+
+        /* Clean Gallery Styles - No extreme zoom, wider natural fit */
+        .main-img-box {
+            position: relative;
+            background-color: #131718;
+            border: 1px solid var(--tw-border);
+            border-radius: 6px;
+            overflow: hidden;
+            height: 520px;
+            max-height: 65vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .main-img-box img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: opacity 0.25s ease;
+        }
+
+        .thumb-btn {
+            border: 1px solid var(--tw-border);
+            border-radius: 4px;
+            overflow: hidden;
+            padding: 4px;
+            background-color: #131718;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            width: 76px;
+            height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .thumb-btn.active {
+            border-color: #ffffff;
+            background-color: #1a2022;
+        }
+
+        .thumb-btn img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        /* Size Radio Buttons */
+        .size-btn-check:checked + .size-label {
+            background-color: #ffffff !important;
+            color: #101415 !important;
+            border-color: #ffffff !important;
+            font-weight: 600;
+        }
+
+        .size-label {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 44px;
+            border: 1px solid var(--tw-border);
+            color: #ffffff;
+            font-size: 0.9rem;
+            border-radius: 2px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+
+        .size-label:hover {
+            border-color: #ffffff;
+        }
+
+        /* Quantity stepper */
+        .qty-box {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid var(--tw-border);
+            border-radius: 2px;
+            background-color: transparent;
+        }
+
+        .qty-btn {
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .qty-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .qty-val {
+            width: 40px;
+            text-align: center;
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: #ffffff;
+        }
+
+        /* Accordion customization - Clean & Minimal */
+        .tw-accordion .accordion-item {
+            background-color: transparent;
+            border: none;
+            border-bottom: 1px solid var(--tw-border);
+            border-radius: 0;
+        }
+
+        .tw-accordion .accordion-button {
+            background-color: transparent;
+            color: #ffffff;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 1rem 0;
+            box-shadow: none;
+        }
+
+        .tw-accordion .accordion-button:not(.collapsed) {
+            color: #ffffff;
+            background-color: transparent;
+        }
+
+        .tw-accordion .accordion-button::after {
+            filter: invert(1);
+        }
+
+        .tw-accordion .accordion-body {
+            padding: 0 0 1.2rem 0;
+            color: #94a3b8;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Review card */
+        .review-card {
+            background-color: var(--tw-card);
+            border: 1px solid var(--tw-border);
+            border-radius: 4px;
+            padding: 1.25rem;
+        }
+
+        /* Related product card */
+        .related-card {
+            background-color: var(--tw-card);
+            border: 1px solid var(--tw-border);
+            border-radius: 4px;
+            overflow: hidden;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .related-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 255, 255, 0.4);
+            color: inherit;
+        }
+
+        .related-img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            background-color: #131718;
+        }
+    </style>
+</head>
+<body id="body">
+
+    <!-- Mobile Navigation Sidebar -->
+    <div id="nav" class="w-100 vh-100 overflow-x-hidden position-fixed d-inline d-sm-none pointer-events-none" style="z-index: 1050;">
+        <div id="sidebar" class="position-absolute end-0 bg-white w-100 h-100 px-4 slide-out-left-active" style="pointer-events: auto;">
+            <div class="d-flex justify-content-end pt-4">
+                <button id="cross" class="btn p-0 border-0"><img src="assets/icons/close-icon.svg" alt="Close" style="width: 1.5rem;"></button>
+            </div>
+            <a href="index.html" class="text-decoration-none"><h1 class="text-black text-center logo my-4" style="font-size: 1.8rem;">Treadwear.co</h1></a>
+            <ul class="d-flex flex-column gap-4 text-black fw-semibold fs-5 mt-4 list-unstyled">
+                <li><a href="collection.html" class="text-decoration-none text-dark">Collection</a></li>
+                <li><a href="dashboard.html" class="text-decoration-none text-dark">Product</a></li>
+                <li><a href="blog.html" class="text-decoration-none text-dark">Blog</a></li>
+                <li><a href="location.html" class="text-decoration-none text-dark">Store Location</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <nav class="d-flex justify-content-between align-items-center py-3 px-4 px-md-5 border-bottom border-secondary border-opacity-25 position-relative" style="z-index: 10;">
+        <!-- Desktop Nav Links -->
+        <div class="d-none d-sm-inline">
+            <ul class="d-flex align-items-center gap-4 list-unstyled m-0 p-0">
+                <li><a href="collection.html" class="nav-link-tw">Collection</a></li>
+                <li><a href="dashboard.html" class="nav-link-tw text-white">Product</a></li>
+                <li><a href="blog.html" class="nav-link-tw">Blog</a></li>
+                <li><a href="location.html" class="nav-link-tw">Store Location</a></li>
+            </ul>
+        </div>
+
+        <!-- Center Brand Logo -->
+        <div class="d-flex align-items-center">
+            <button id="hamburger" class="btn p-0 border-0 d-inline d-sm-none me-3"><img src="assets/icons/hamburger.svg" alt="Menu"></button>
+            <a href="index.html" class="text-decoration-none"><h1 class="text-white logo m-0" style="font-size: clamp(1.4rem, 2vw, 1.8rem);">Treadwear.co</h1></a>
+        </div>
+
+        <!-- Right Quick Actions -->
+        <div class="d-flex align-items-center gap-3">
+            <a href="dashboard.html" class="d-none d-md-flex align-items-center bg-transparent border border-secondary px-3 py-1 rounded text-decoration-none text-white-50" style="font-size: 0.9rem;">
+                <i class="bi bi-search me-2 text-white"></i>
+                <span>Search</span>
+            </a>
+            <a href="bag.html" class="text-white position-relative text-decoration-none p-1">
+                <img src="assets/icons/bag-icon.svg" alt="Bag" style="width: 24px; height: 24px;">
+            </a>
+            <a href="login.html" class="text-white text-decoration-none p-1">
+                <img src="assets/icons/profile-icon.svg" alt="Profile" style="width: 24px; height: 24px;">
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="container-xl py-4 position-relative">
+        <!-- Breadcrumb Navigation -->
+        <nav aria-label="breadcrumb" class="mb-4">
+            <ol class="breadcrumb small m-0">
+                <li class="breadcrumb-item"><a href="index.html" class="text-secondary text-decoration-none">Home</a></li>
+                <li class="breadcrumb-item"><a href="dashboard.html" class="text-secondary text-decoration-none">All Products</a></li>
+                <li class="breadcrumb-item active text-white" aria-current="page">Soft Green Oversized Shirt</li>
+            </ol>
+        </nav>
+
+        <!-- Product Details Main Section -->
+        <div class="row g-4 g-lg-5">
+            <!-- LEFT COLUMN: Product Visual Gallery -->
+            <div class="col-12 col-lg-7">
+                <div class="d-flex flex-column gap-3">
+                    <!-- Main Featured Image Display (Clean, No badges, wider natural view) -->
+                    <div class="main-img-box">
+                        <img id="mainProductImg" src="assets/images/detail-1.png" alt="Soft Green Oversized T-Shirt">
+                    </div>
+
+                    <!-- Thumbnails Row -->
+                    <div class="d-flex align-items-center gap-2 overflow-x-auto pb-2">
+                        <button type="button" class="thumb-btn active" onclick="switchMainImage('assets/images/detail-1.png', this)">
+                            <img src="assets/images/detail-1.png" alt="Front View">
+                        </button>
+                        <button type="button" class="thumb-btn" onclick="switchMainImage('assets/images/detail-2.png', this)">
+                            <img src="assets/images/detail-2.png" alt="Back Graphic">
+                        </button>
+                        <button type="button" class="thumb-btn" onclick="switchMainImage('assets/images/detail-3.png', this)">
+                            <img src="assets/images/detail-3.png" alt="Fabric & Details">
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: Product Information & Purchase Controls -->
+            <div class="col-12 col-lg-5">
+                <div class="position-sticky" style="top: 1.5rem;">
+                    <!-- Collection Header & Title -->
+                    <div class="mb-3">
+                        <h1 class="h2 fw-bold text-white m-0" style="font-family: 'MonumentExtended', sans-serif; font-size: clamp(1.4rem, 2.2vw, 1.8rem);">
+                            Soft Green Oversized
+                        </h1>
+                        <p class="text-secondary small mt-1 mb-2">T - Shirt</p>
+                        
+                        <!-- Star Rating Summary -->
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="d-flex text-white small gap-1 opacity-75">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                            </div>
+                            <span class="text-secondary small">(23 Reviews)</span>
+                        </div>
+                    </div>
+
+                    <!-- Clean Price Block (No red background, clean text) -->
+                    <div class="d-flex align-items-baseline gap-3 mb-4">
+                        <span class="fs-4 fw-medium text-white">Rp. 175.000</span>
+                        <span class="fs-6 text-secondary text-decoration-line-through">Rp. 350.000</span>
+                        <span class="small text-secondary">Save 50%</span>
+                    </div>
+
+                    <!-- Size Selector -->
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="small text-secondary">Size</span>
+                            <a href="javascript:void(0)" class="text-white-50 small text-decoration-none" data-bs-toggle="modal" data-bs-target="#sizeGuideModal">
+                                Size Guide
+                            </a>
+                        </div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <div>
+                                <input type="radio" class="btn-check size-btn-check" name="sizeOption" id="size-s" autocomplete="off">
+                                <label class="size-label" for="size-s">S</label>
+                            </div>
+                            <div>
+                                <input type="radio" class="btn-check size-btn-check" name="sizeOption" id="size-m" autocomplete="off">
+                                <label class="size-label" for="size-m">M</label>
+                            </div>
+                            <div>
+                                <input type="radio" class="btn-check size-btn-check" name="sizeOption" id="size-l" autocomplete="off" checked>
+                                <label class="size-label" for="size-l">L</label>
+                            </div>
+                            <div>
+                                <input type="radio" class="btn-check size-btn-check" name="sizeOption" id="size-xl" autocomplete="off">
+                                <label class="size-label" for="size-xl">XL</label>
+                            </div>
+                            <div>
+                                <input type="radio" class="btn-check size-btn-check" name="sizeOption" id="size-xxl" autocomplete="off">
+                                <label class="size-label" for="size-xxl">XXL</label>
+                            </div>
+                            <div>
+                                <input type="radio" class="btn-check size-btn-check" name="sizeOption" id="size-xxxl" autocomplete="off">
+                                <label class="size-label" for="size-xxxl">XXXL</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quantity Stepper (Clean, No fire icon, No remaining stock text) -->
+                    <div class="mb-4">
+                        <div class="small text-secondary mb-2">Quantity</div>
+                        <div class="qty-box">
+                            <button type="button" class="qty-btn" onclick="adjustQty(-1)">&minus;</button>
+                            <span id="productQtyDisplay" class="qty-val">1</span>
+                            <button type="button" class="qty-btn" onclick="adjustQty(1)">&plus;</button>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="d-flex flex-column gap-2 mb-4">
+                        <a href="bag.html" class="btn btn-light py-3 rounded-0 fw-medium text-dark text-center text-decoration-none" onclick="addToBag()">
+                            Add to Bag
+                        </a>
+                        <button type="button" class="btn btn-outline-light py-3 rounded-0 fw-medium d-flex justify-content-center align-items-center gap-2" id="favBtn" onclick="toggleFavorite()">
+                            <img src="assets/icons/love-icon.svg" alt="" style="width: 1.2rem; height: 1.2rem;">
+                            <span id="favText">Favorite</span>
+                        </button>
+                    </div>
+
+                    <!-- Product Accordions -->
+                    <div class="accordion tw-accordion" id="productAccordion">
+                        <!-- Details Accordion -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#accDetails" aria-expanded="true">
+                                    Product Details
+                                </button>
+                            </h2>
+                            <div id="accDetails" class="accordion-collapse collapse show" data-bs-parent="#productAccordion">
+                                <div class="accordion-body">
+                                    <p class="mb-2">Oversized Streetwear T-Shirt - "Soft Green Oversized"</p>
+                                    <ul class="ps-3 mb-2">
+                                        <li>Color : Green</li>
+                                        <li>Size : Oversized</li>
+                                        <li>Material : 100% Cotton</li>
+                                    </ul>
+                                    <p class="mb-1 fw-semibold text-white">Features :</p>
+                                    <ul class="ps-3 mb-2">
+                                        <li>Oversized Fit: Relaxed, oversized fit for a stylish streetwear look.</li>
+                                        <li>High-Quality Material: 100% soft cotton for maximum comfort and breathability.</li>
+                                        <li>Durable Construction: Double-stitched seams and reinforced neckline.</li>
+                                        <li>Eye-Catching Design: Clean green graphic and text.</li>
+                                    </ul>
+                                    <p class="mb-1 fw-semibold text-white">Care Instructions :</p>
+                                    <ul class="ps-3 mb-0">
+                                        <li>Machine wash cold with like colors</li>
+                                        <li>Tumble dry low</li>
+                                        <li>Do not iron directly on the graphic</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- More Info Accordion -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#accMoreInfo">
+                                    More Info
+                                </button>
+                            </h2>
+                            <div id="accMoreInfo" class="accordion-collapse collapse" data-bs-parent="#productAccordion">
+                                <div class="accordion-body">
+                                    <p class="m-0">Soft Green means something different to everyone. Let this oversized T-shirt be the canvas for your story. Pair it with your favorite accessories and create a unique and personal style.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== RATINGS & REVIEWS SECTION ==================== -->
+        <section class="mt-5 pt-5 border-top border-secondary border-opacity-25">
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+                <div>
+                    <h2 class="h3 fw-bold text-white m-0" style="font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.05rem;">RATING & REVIEW</h2>
+                </div>
+                <button type="button" class="btn btn-outline-light rounded-0 px-4 py-2 small fw-medium" data-bs-toggle="modal" data-bs-target="#writeReviewModal">
+                    Writing Review
+                </button>
+            </div>
+
+            <div class="row g-4">
+                <!-- Left Rating Score Card -->
+                <div class="col-12 col-md-4">
+                    <div class="review-card text-center p-4 h-100 d-flex flex-column justify-content-center">
+                        <div class="display-3 fw-bold text-white" style="font-family: 'Bebas Neue', sans-serif; line-height: 1;">4,34</div>
+                        <div class="d-flex justify-content-center text-white gap-1 my-2">
+                            <img src="assets/icons/stars-icon.svg" alt="" style="width: 1.1rem; height: 1.1rem;">
+                            <img src="assets/icons/stars-icon.svg" alt="" style="width: 1.1rem; height: 1.1rem;">
+                            <img src="assets/icons/stars-icon.svg" alt="" style="width: 1.1rem; height: 1.1rem;">
+                            <img src="assets/icons/stars-icon.svg" alt="" style="width: 1.1rem; height: 1.1rem;">
+                            <img src="assets/icons/stars-icon.svg" alt="" style="width: 1.1rem; height: 1.1rem;">
+                        </div>
+                        <div class="text-secondary small">23 Reviews</div>
+
+                        <!-- Progress breakdown -->
+                        <div class="d-flex flex-column gap-2 mt-4 text-start">
+                            <div class="d-flex align-items-center gap-2 small">
+                                <span style="width: 20px;">5</span>
+                                <div class="progress flex-grow-1" style="height: 6px; background-color: #2b3032;">
+                                    <div class="progress-bar bg-white" style="width: 80%;"></div>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center gap-2 small">
+                                <span style="width: 20px;">4</span>
+                                <div class="progress flex-grow-1" style="height: 6px; background-color: #2b3032;">
+                                    <div class="progress-bar bg-white" style="width: 45%;"></div>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center gap-2 small">
+                                <span style="width: 20px;">3</span>
+                                <div class="progress flex-grow-1" style="height: 6px; background-color: #2b3032;">
+                                    <div class="progress-bar bg-white" style="width: 75%;"></div>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center gap-2 small">
+                                <span style="width: 20px;">2</span>
+                                <div class="progress flex-grow-1" style="height: 6px; background-color: #2b3032;">
+                                    <div class="progress-bar bg-white" style="width: 55%;"></div>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center gap-2 small">
+                                <span style="width: 20px;">1</span>
+                                <div class="progress flex-grow-1" style="height: 6px; background-color: #2b3032;">
+                                    <div class="progress-bar bg-white" style="width: 30%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Review Comments (Clean, No Verified Buyer badge) -->
+                <div class="col-12 col-md-8">
+                    <div class="d-flex flex-column gap-3" id="reviewListContainer">
+                        <!-- Review 1 -->
+                        <div class="review-card">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <div class="d-flex align-items-center gap-2">
+                                    <img src="assets/images/reviewer-1.png" alt="Rick" class="rounded-circle" style="width: 40px; height: 40px; object-fit: cover;">
+                                    <div>
+                                        <div class="fw-semibold text-white">Rick Atsley</div>
+                                        <div class="d-flex gap-1">
+                                            <img src="assets/icons/stars-icon.svg" alt="" style="width: 0.9rem; height: 0.9rem;">
+                                            <img src="assets/icons/stars-icon.svg" alt="" style="width: 0.9rem; height: 0.9rem;">
+                                            <img src="assets/icons/stars-icon.svg" alt="" style="width: 0.9rem; height: 0.9rem;">
+                                            <img src="assets/icons/stars-icon.svg" alt="" style="width: 0.9rem; height: 0.9rem;">
+                                            <img src="assets/icons/stars-icon.svg" alt="" style="width: 0.9rem; height: 0.9rem;">
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="small text-secondary">23 / 09 / 2024</span>
+                            </div>
+                            <p class="text-secondary small mb-1 fw-medium">The size is a bit smaller than the previous one</p>
+                            <p class="text-white-50 small m-0">The fabric is soft, and the fit is perfect. Love the stylish design and the color looks exactly like the picture. Great quality overall</p>
+                        </div>
+
+                        <!-- Review 2 -->
+                        <div class="review-card">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <div class="d-flex align-items-center gap-2">
+                                    <img src="assets/images/reviewer-2.png" alt="Gilbert" class="rounded-circle" style="width: 40px; height: 40px; object-fit: cover;">
+                                    <div>
+                                        <div class="fw-semibold text-white">Gilbert Janong</div>
+                                        <div class="d-flex gap-1">
+                                            <img src="assets/icons/stars-icon.svg" alt="" style="width: 0.9rem; height: 0.9rem;">
+                                            <img src="assets/icons/stars-icon.svg" alt="" style="width: 0.9rem; height: 0.9rem;">
+                                            <img src="assets/icons/outline-stars-icon.svg" alt="" style="width: 0.9rem; height: 0.9rem;">
+                                            <img src="assets/icons/outline-stars-icon.svg" alt="" style="width: 0.9rem; height: 0.9rem;">
+                                            <img src="assets/icons/outline-stars-icon.svg" alt="" style="width: 0.9rem; height: 0.9rem;">
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="small text-secondary">23 / 09 / 2024</span>
+                            </div>
+                            <p class="text-secondary small mb-1 fw-medium">The size is a bit smaller than the previous one</p>
+                            <p class="text-white-50 small m-0">The fabric is soft, and the fit is perfect. Love the stylish design and the color looks exactly like the picture. Great quality overall</p>
+                        </div>
+
+                        <!-- Review 3 -->
+                        <div class="review-card">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <div class="d-flex align-items-center gap-2">
+                                    <img src="assets/images/reviewer-3.png" alt="Kevin" class="rounded-circle" style="width: 40px; height: 40px; object-fit: cover;">
+                                    <div>
+                                        <div class="fw-semibold text-white">Kevin Durant</div>
+                                        <div class="d-flex gap-1">
+                                            <img src="assets/icons/stars-icon.svg" alt="" style="width: 0.9rem; height: 0.9rem;">
+                                            <img src="assets/icons/stars-icon.svg" alt="" style="width: 0.9rem; height: 0.9rem;">
+                                            <img src="assets/icons/stars-icon.svg" alt="" style="width: 0.9rem; height: 0.9rem;">
+                                            <img src="assets/icons/stars-icon.svg" alt="" style="width: 0.9rem; height: 0.9rem;">
+                                            <img src="assets/icons/outline-stars-icon.svg" alt="" style="width: 0.9rem; height: 0.9rem;">
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="small text-secondary">23 / 09 / 2024</span>
+                            </div>
+                            <p class="text-secondary small mb-1 fw-medium">The size is a bit smaller than the previous one</p>
+                            <p class="text-white-50 small m-0">The fabric is soft, and the fit is perfect. Love the stylish design and the color looks exactly like the picture. Great quality overall</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== YOU MAY ALSO LIKE SECTION ==================== -->
+        <section class="mt-5 pt-5 border-top border-secondary border-opacity-25">
+            <div class="mb-4">
+                <h2 class="h3 fw-bold text-white m-0" style="font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.05rem;">YOU MAY ALSO LIKE</h2>
+            </div>
+
+            <div class="row g-3 g-md-4">
+                <div class="col-6 col-md-3">
+                    <a href="dashboard.html" class="related-card">
+                        <img src="assets/images/cloth-2.png" alt="Black Typography Tee" class="related-img">
+                        <div class="p-3">
+                            <h3 class="fs-6 fw-semibold text-white mb-1 text-truncate">Black Typography Tee</h3>
+                            <div class="text-white opacity-75 small">Rp 185.000</div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <a href="dashboard.html" class="related-card">
+                        <img src="assets/images/cloth-3.png" alt="Charcoal Hoodie" class="related-img">
+                        <div class="p-3">
+                            <h3 class="fs-6 fw-semibold text-white mb-1 text-truncate">Charcoal Heavy Hoodie</h3>
+                            <div class="text-white opacity-75 small">Rp 340.000</div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <a href="dashboard.html" class="related-card">
+                        <img src="assets/images/cloth-4.png" alt="Retro Flannel" class="related-img">
+                        <div class="p-3">
+                            <h3 class="fs-6 fw-semibold text-white mb-1 text-truncate">Retro Tartan Flannel</h3>
+                            <div class="text-white opacity-75 small">Rp 260.000</div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <a href="dashboard.html" class="related-card">
+                        <img src="assets/images/cloth-5.png" alt="Bomber Jacket" class="related-img">
+                        <div class="p-3">
+                            <h3 class="fs-6 fw-semibold text-white mb-1 text-truncate">Varsity Bomber Jacket</h3>
+                            <div class="text-white opacity-75 small">Rp 480.000</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Size Guide Modal -->
+    <div class="modal fade" id="sizeGuideModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-dark border-secondary text-white">
+                <div class="modal-header border-secondary border-opacity-25">
+                    <h5 class="modal-title fw-bold">Size Guide (CM)</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <table class="table table-dark table-bordered text-center small mb-0">
+                        <thead>
+                            <tr class="table-secondary text-dark">
+                                <th>Size</th>
+                                <th>Chest</th>
+                                <th>Length</th>
+                                <th>Sleeve</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>S</td><td>56 cm</td><td>70 cm</td><td>23 cm</td></tr>
+                            <tr><td>M</td><td>59 cm</td><td>73 cm</td><td>24 cm</td></tr>
+                            <tr class="table-active"><td><strong>L</strong></td><td>62 cm</td><td>76 cm</td><td>25 cm</td></tr>
+                            <tr><td>XL</td><td>65 cm</td><td>78 cm</td><td>26 cm</td></tr>
+                            <tr><td>XXL</td><td>68 cm</td><td>80 cm</td><td>27 cm</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Write Review Modal -->
+    <div class="modal fade" id="writeReviewModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-dark border-secondary text-white">
+                <div class="modal-header border-secondary border-opacity-25">
+                    <h5 class="modal-title fw-bold">Writing Review</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <form onsubmit="handleReviewSubmit(event)">
+                    <div class="modal-body d-flex flex-column gap-3">
+                        <div>
+                            <label class="form-label small text-secondary">Rating</label>
+                            <div class="d-flex gap-2" style="cursor: pointer;">
+                                <img src="assets/icons/stars-icon.svg" alt="" style="width: 1.2rem; height: 1.2rem;">
+                                <img src="assets/icons/stars-icon.svg" alt="" style="width: 1.2rem; height: 1.2rem;">
+                                <img src="assets/icons/stars-icon.svg" alt="" style="width: 1.2rem; height: 1.2rem;">
+                                <img src="assets/icons/stars-icon.svg" alt="" style="width: 1.2rem; height: 1.2rem;">
+                                <img src="assets/icons/stars-icon.svg" alt="" style="width: 1.2rem; height: 1.2rem;">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="form-label small text-secondary">Your Name</label>
+                            <input type="text" id="reviewAuthor" class="form-control bg-black text-white border-secondary" placeholder="Your name" required>
+                        </div>
+                        <div>
+                            <label class="form-label small text-secondary">Review</label>
+                            <textarea id="reviewText" class="form-control bg-black text-white border-secondary" rows="3" placeholder="Write your review here..." required></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-secondary border-opacity-25">
+                        <button type="button" class="btn btn-outline-light rounded-0" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-light rounded-0 fw-bold">Submit Review</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="w-100 mt-5 pt-5 pb-5 border-top border-secondary border-opacity-25" style="background-color: #0c0f10;">
+        <div class="container-xl px-4">
+            <div class="row gy-4 text-white">
+                <div class="col-6 col-md-2">
+                    <h5 class="fw-semibold mb-3">Treadwear</h5>
+                    <ul class="list-unstyled d-flex flex-column gap-2 small">
+                        <li><a href="location.html" class="text-white-50 text-decoration-none">Location</a></li>
+                        <li><a href="about.html" class="text-white-50 text-decoration-none">About Us</a></li>
+                        <li><a href="dashboard.html" class="text-white-50 text-decoration-none">All Products</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-2">
+                    <h5 class="fw-semibold mb-3">Customer</h5>
+                    <ul class="list-unstyled d-flex flex-column gap-2 small">
+                        <li><a href="bag.html" class="text-white-50 text-decoration-none">Shopping Bag</a></li>
+                        <li><a href="login.html" class="text-white-50 text-decoration-none">My Account</a></li>
+                        <li><a href="collection.html" class="text-white-50 text-decoration-none">Lookbook</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-2">
+                    <h5 class="fw-semibold mb-3">Editorial</h5>
+                    <ul class="list-unstyled d-flex flex-column gap-2 small">
+                        <li><a href="blog.html" class="text-white-50 text-decoration-none">Culture Stories</a></li>
+                        <li><a href="detailBlog.html" class="text-white-50 text-decoration-none">Style Guides</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-2">
+                    <h5 class="fw-semibold mb-3">Portal</h5>
+                    <ul class="list-unstyled d-flex flex-column gap-2 small">
+                        <li><a href="admin/index.html" class="text-white-50 text-decoration-none"><i class="bi bi-shield-lock me-1"></i>Admin Portal</a></li>
+                    </ul>
+                </div>
+                <div class="col-12 col-md-4 d-flex flex-column align-items-md-start">
+                    <a href="index.html" class="text-decoration-none text-white"><h3 class="logo mb-2">Treadwear.co</h3></a>
+                    <p class="text-secondary small mb-3">Streetwear brand merging bold designs with urban culture.</p>
+                </div>
+            </div>
+            <div class="pt-4 mt-4 border-top border-secondary border-opacity-25 d-flex justify-content-between align-items-center flex-wrap small text-secondary">
+                <p class="m-0">&copy; 2026 Treadwear.co. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <script>
+        // Gallery Thumbnail Switcher
+        function switchMainImage(src, btn) {
+            const mainImg = document.getElementById('mainProductImg');
+            mainImg.style.opacity = '0';
+            setTimeout(() => {
+                mainImg.src = src;
+                mainImg.style.opacity = '1';
+            }, 150);
+
+            document.querySelectorAll('.thumb-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        // Quantity Stepper
+        let currentQty = 1;
+        function adjustQty(change) {
+            currentQty = Math.max(1, currentQty + change);
+            document.getElementById('productQtyDisplay').innerText = currentQty;
+        }
+
+        // Wishlist Toggle
+        let isFav = false;
+        function toggleFavorite() {
+            isFav = !isFav;
+            const text = document.getElementById('favText');
+            text.innerText = isFav ? 'Favorited' : 'Favorite';
+        }
+
+        // Add Review dynamically
+        function handleReviewSubmit(e) {
+            e.preventDefault();
+            const author = document.getElementById('reviewAuthor').value;
+            const text = document.getElementById('reviewText').value;
+
+            const container = document.getElementById('reviewListContainer');
+            const card = document.createElement('div');
+            card.className = 'review-card';
+            card.innerHTML = `
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <div class="d-flex align-items-center gap-2">
+                        <img src="assets/images/reviewer-4.png" alt="${author}" class="rounded-circle" style="width: 40px; height: 40px; object-fit: cover;">
+                        <div>
+                            <div class="fw-semibold text-white">${author}</div>
+                            <div class="d-flex gap-1">
+                                <img src="assets/icons/stars-icon.svg" alt="" style="width: 0.9rem; height: 0.9rem;">
+                                <img src="assets/icons/stars-icon.svg" alt="" style="width: 0.9rem; height: 0.9rem;">
+                                <img src="assets/icons/stars-icon.svg" alt="" style="width: 0.9rem; height: 0.9rem;">
+                                <img src="assets/icons/stars-icon.svg" alt="" style="width: 0.9rem; height: 0.9rem;">
+                                <img src="assets/icons/stars-icon.svg" alt="" style="width: 0.9rem; height: 0.9rem;">
+                            </div>
+                        </div>
+                    </div>
+                    <span class="small text-secondary">Just now</span>
+                </div>
+                <p class="text-white-50 small m-0">${text}</p>
+            `;
+            container.prepend(card);
+
+            const modal = bootstrap.Modal.getInstance(document.getElementById('writeReviewModal'));
+            if (modal) modal.hide();
+        }
+
+        // Mobile Nav Sidebar controls
+        document.addEventListener('DOMContentLoaded', () => {
+            const sidebar = document.getElementById('sidebar');
+            const body = document.getElementById('body');
+            const nav = document.getElementById('nav');
+            const openButton = document.getElementById('hamburger');
+            const closeButton = document.getElementById('cross');
+
+            if (openButton && closeButton && sidebar && nav) {
+                openButton.addEventListener('click', () => {
+                    sidebar.classList.remove('slide-out-left-active');
+                    sidebar.classList.add('slide-in-left-active');
+                    body.classList.add('overflow-y-hidden');
+                    nav.classList.remove('pointer-events-none');
+                });
+
+                closeButton.addEventListener('click', () => {
+                    sidebar.classList.remove('slide-in-left-active');
+                    sidebar.classList.add('slide-out-left-active');
+                    body.classList.remove('overflow-y-hidden');
+                    nav.classList.add('pointer-events-none');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/font.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <title>Store Location - Treadwear.co</title>
+</head>
+<body id="body" class="text-white position-relative">
+    <!-- Mobile Sidebar Nav -->
+    <div id="nav" class="w-100 vh-100 overflow-x-hidden position-fixed d-inline d-sm-none pointer-events-none" style="z-index: 1050;">
+        <div id="sidebar" class="position-absolute end-0 bg-white w-100 h-100 px-4 slide-out-left-active" style="pointer-events: auto;">
+            <div class="d-flex justify-content-end pt-4">
+                <button id="cross" class="btn p-0 border-0"><img src="assets/icons/close-icon.svg" alt="Close" style="width: 1.5rem;"></button>
+            </div>
+            <a href="index.html" class="text-decoration-none"><h1 class="text-black text-center logo my-4" style="font-size: 1.8rem;">Treadwear.co</h1></a>
+            <ul class="d-flex flex-column gap-4 text-black fw-semibold fs-5 mt-4">
+                <li><a href="collection.html" class="text-decoration-none text-dark">Collection</a></li>
+                <li><a href="dashboard.html" class="text-decoration-none text-dark">Product</a></li>
+                <li><a href="blog.html" class="text-decoration-none text-dark">Blog</a></li>
+                <li><a href="location.html" class="text-decoration-none text-dark">Store Location</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Top Navbar -->
+    <nav class="d-flex justify-content-between align-items-center py-3 px-4 px-md-5">
+        <div class="d-none d-sm-inline">
+            <ul class="d-flex gap-4 text-white m-0" style="font-size: clamp(0.85rem, 0.95vw, 1.1rem);">
+                <li data-aos="fade-right" data-aos-duration="500" data-aos-delay="200"><a href="collection.html" class="text-decoration-none text-white">Collection</a></li>
+                <li data-aos="fade-right" data-aos-duration="500" data-aos-delay="300"><a href="dashboard.html" class="text-decoration-none text-white">Product</a></li>
+                <li data-aos="fade-right" data-aos-duration="500" data-aos-delay="400"><a href="blog.html" class="text-decoration-none text-white">Blog</a></li>
+                <li data-aos="fade-right" data-aos-duration="500" data-aos-delay="500"><a href="location.html" class="text-decoration-none text-white">Store Location</a></li>
+            </ul>
+        </div>
+        <div class="d-flex align-items-center">
+            <button data-aos="fade-right" data-aos-duration="500" data-aos-delay="300" id="hamburger" class="btn p-0 border-0 d-inline d-sm-none me-3"><img src="assets/icons/hamburger.svg" alt="Menu"></button>
+            <a href="index.html" class="text-decoration-none text-white"><h1 data-aos="fade-up" data-aos-duration="500" data-aos-delay="200" class="logo m-0" style="font-size: clamp(1.3rem, 1.66vw, 2rem);">Treadwear.co</h1></a>
+        </div>
+        <div class="d-flex align-items-center gap-3 gap-md-4">
+            <div data-aos="fade-left" data-aos-duration="500" data-aos-delay="400" class="d-none d-sm-flex align-items-center px-3 py-1 bg-transparent border border-white" style="width: 16.25vw; min-width: 180px; height: 2.9vw; min-height: 38px;">
+                <svg viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 1rem; height: 1rem; cursor: pointer;">
+                    <path d="M16.031 14.617L20.314 18.899L18.899 20.314L14.617 16.031C13.0237 17.3082 11.042 18.0029 9 18C4.032 18 0 13.968 0 9C0 4.032 4.032 0 9 0C13.968 0 18 4.032 18 9C18.0029 11.042 17.3082 13.0237 16.031 14.617ZM14.025 13.875C15.2938 12.5697 16.0025 10.8204 16 9C16 5.133 12.867 2 9 2C5.133 2 2 5.133 2 9C2 12.867 5.133 16 9 16C10.8204 16.0025 12.5697 15.2938 13.875 14.025L14.025 13.875Z" fill="#FFF"/>
+                </svg>
+                <input type="text" placeholder="Search" class="w-100 ms-2 text-white bg-transparent border-0" style="outline: none; font-size: 0.95vw;" />
+            </div>
+            <div data-aos="fade-left" data-aos-duration="500" data-aos-delay="350" class="d-block d-sm-none">
+                <button class="btn p-0 border-0" onclick="searching()">
+                    <img src="assets/icons/search-white.svg" alt="Search" style="width: 1.5rem;">
+                </button>
+            </div>
+            <div data-aos="fade-left" data-aos-duration="500" data-aos-delay="350">
+                <a href="bag.html" class="btn p-0 border-0">
+                    <img src="assets/icons/bag-icon.svg" alt="Bag" style="width: clamp(20px, 2vw, 26px);">
+                </a>
+            </div>
+            <div data-aos="fade-left" data-aos-duration="500" data-aos-delay="300">
+                <a href="login.html" class="btn p-0 border-0">
+                    <img src="assets/icons/profile-icon.svg" alt="Profile" style="width: clamp(20px, 2vw, 26px);">
+                </a>
+            </div>
+        </div>  
+    </nav>
+
+    <!-- Mobile Search Bar -->
+    <div class="d-block d-sm-none px-4 mb-3">
+        <div id="searchBar" class="d-none align-items-center w-100 px-3 py-2 bg-transparent border border-white">
+            <button class="btn p-0 border-0"><img src="assets/icons/search-white.svg" alt="Search" style="width: 1.2rem;"></button>
+            <input type="text" placeholder="Search" class="w-100 ms-2 text-white bg-transparent border-0" style="outline: none;" />
+        </div>  
+    </div>
+
+    <!-- Breadcrumbs -->
+    <div class="px-4 px-md-5 pt-3">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb m-0" style="font-size: clamp(0.8rem, 0.94vw, 0.95rem);">
+                <li class="breadcrumb-item"><a href="index.html" class="text-white text-decoration-none">Home</a></li>
+                <li class="breadcrumb-item active text-white opacity-75" aria-current="page">Store Location</li>
+            </ol>
+        </nav>
+    </div>
+
+    <!-- Map Section -->
+    <section class="px-4 px-md-5 my-4" data-aos="fade-up" data-aos-duration="500" data-aos-delay="450">
+        <div class="w-100 overflow-hidden rounded-0 shadow-sm" style="height: clamp(280px, 40vw, 550px);">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1179.0071355660243!2d106.64427682041833!3d-6.3042360406827!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69fb4cdb86c07b%3A0xcdf5c0a3abb8a5b1!2sCinema%20XXI!5e0!3m2!1sen!2sid!4v1728871110414!5m2!1sen!2sid" class="w-100 h-100" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </section>
+
+    <!-- Find A Store Section -->
+    <section class="position-relative py-5 px-4 px-md-5">
+        <div class="d-flex flex-column align-items-center text-center mb-5">
+            <h1 class="m-0 mb-3" style="font-size: clamp(2rem, 3.3vw, 3.5rem);" data-aos="fade-up" data-aos-duration="500" data-aos-delay="500">FIND A STORE</h1>
+            <div class="d-flex align-items-center px-3 py-2 bg-transparent border border-white" style="width: clamp(260px, 20vw, 320px);">
+                <svg viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 1rem; height: 1rem; cursor: pointer;">
+                    <path d="M16.031 14.617L20.314 18.899L18.899 20.314L14.617 16.031C13.0237 17.3082 11.042 18.0029 9 18C4.032 18 0 13.968 0 9C0 4.032 4.032 0 9 0C13.968 0 18 4.032 18 9C18.0029 11.042 17.3082 13.0237 16.031 14.617ZM14.025 13.875C15.2938 12.5697 16.0025 10.8204 16 9C16 5.133 12.867 2 9 2C5.133 2 2 5.133 2 9C2 12.867 5.133 16 9 16C10.8204 16.0025 12.5697 15.2938 13.875 14.025L14.025 13.875Z" fill="#FFF"></path>
+                </svg>
+                <input type="text" placeholder="Search" class="w-100 ms-2 text-white bg-transparent border-0" style="outline: none; font-size: 0.95rem;">
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Store 1 -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="bg-text_dark p-4 d-flex flex-column gap-3 h-100 shadow-sm">
+                    <h2 class="fw-semibold m-0 fs-5">Armada Town Square</h2>
+                    <p class="text-white-50 small m-0" style="line-height: 1.6;">2nd Floor Pop Up Unit - Jl. Jkt Garden City Boulevard No.1, RT.8/RW.6, Cakung Tim., Kec. Cakung, East Jakarta City, Special Capital Region of Jakarta 13910</p>
+                    <div class="mt-auto">
+                        <a href="" class="text-white text-decoration-none small">View on Map <span class="arrow">&rarr;</span></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Store 2 -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="bg-text_dark p-4 d-flex flex-column gap-3 h-100 shadow-sm">
+                    <h2 class="fw-semibold m-0 fs-5">Iron Mall</h2>
+                    <p class="text-white-50 small m-0" style="line-height: 1.6;">2nd Floor Pop Up Unit - Jl. Jkt Garden City Boulevard No.1, RT.8/RW.6, Cakung Tim., Kec. Cakung, East Jakarta City, Special Capital Region of Jakarta 13910</p>
+                    <div class="mt-auto">
+                        <a href="" class="text-white text-decoration-none small">View on Map <span class="arrow">&rarr;</span></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Store 3 -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="bg-text_dark p-4 d-flex flex-column gap-3 h-100 shadow-sm">
+                    <h2 class="fw-semibold m-0 fs-5">lol City Mall</h2>
+                    <p class="text-white-50 small m-0" style="line-height: 1.6;">2nd Floor Pop Up Unit - Jl. Jkt Garden City Boulevard No.1, RT.8/RW.6, Cakung Tim., Kec. Cakung, East Jakarta City, Special Capital Region of Jakarta 13910</p>
+                    <div class="mt-auto">
+                        <a href="" class="text-white text-decoration-none small">View on Map <span class="arrow">&rarr;</span></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Store 4 -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="bg-text_dark p-4 d-flex flex-column gap-3 h-100 shadow-sm">
+                    <h2 class="fw-semibold m-0 fs-5">The SM Mall Of Asia</h2>
+                    <p class="text-white-50 small m-0" style="line-height: 1.6;">2nd Floor Pop Up Unit - Jl. Jkt Garden City Boulevard No.1, RT.8/RW.6, Cakung Tim., Kec. Cakung, East Jakarta City, Special Capital Region of Jakarta 13910</p>
+                    <div class="mt-auto">
+                        <a href="" class="text-white text-decoration-none small">View on Map <span class="arrow">&rarr;</span></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Store 5 -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="bg-text_dark p-4 d-flex flex-column gap-3 h-100 shadow-sm">
+                    <h2 class="fw-semibold m-0 fs-5">SM Tianjing, China</h2>
+                    <p class="text-white-50 small m-0" style="line-height: 1.6;">2nd Floor Pop Up Unit - Jl. Jkt Garden City Boulevard No.1, RT.8/RW.6, Cakung Tim., Kec. Cakung, East Jakarta City, Special Capital Region of Jakarta 13910</p>
+                    <div class="mt-auto">
+                        <a href="" class="text-white text-decoration-none small">View on Map <span class="arrow">&rarr;</span></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Store 6 -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="bg-text_dark p-4 d-flex flex-column gap-3 h-100 shadow-sm">
+                    <h2 class="fw-semibold m-0 fs-5">Central WestGate</h2>
+                    <p class="text-white-50 small m-0" style="line-height: 1.6;">2nd Floor Pop Up Unit - Jl. Jkt Garden City Boulevard No.1, RT.8/RW.6, Cakung Tim., Kec. Cakung, East Jakarta City, Special Capital Region of Jakarta 13910</p>
+                    <div class="mt-auto">
+                        <a href="" class="text-white text-decoration-none small">View on Map <span class="arrow">&rarr;</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="position-absolute top-0 start-50 translate-middle-x fw-bold text-text_dark shadow__text pointer-events-none text-center" style="font-size: clamp(4.5rem, 13vw, 13rem); z-index: -1; margin-top: -2rem;">
+            LOCATION
+        </h2>
+    </section>
+
+    <!-- Footer -->
+    <footer class="w-100 mt-5 pt-5 pb-4" style="background-color: #1E1F20; padding-left: clamp(1.5rem, 11.6vw, 10rem); padding-right: clamp(1.5rem, 11.6vw, 10rem);">
+        <div class="row gy-4">
+            <div data-aos="fade-up" data-aos-duration="500" data-aos-delay="400" class="col-6 col-md-2">
+                <ul class="d-flex flex-column gap-2 text-white small">
+                    <li class="fw-semibold mb-1 fs-6">Treadwear</li>
+                    <li><a href="location.html" class="text-white text-decoration-none opacity-75">Location</a></li>
+                    <li><a href="about.html" class="text-white text-decoration-none opacity-75">About Us</a></li>
+                    <li onclick="togglePopup(true)" role="button" class="opacity-75">Contact Us</li>
+                </ul>
+            </div>
+            <div data-aos="fade-up" data-aos-duration="500" data-aos-delay="500" class="col-6 col-md-2">
+                <ul class="d-flex flex-column gap-2 text-white small">
+                    <li class="fw-semibold mb-1 fs-6">Help</li>
+                    <li onclick="togglePopup(true)" role="button" class="opacity-75">FAQ</li>
+                    <li onclick="togglePopup(true)" role="button" class="opacity-75">Payment</li>
+                    <li onclick="togglePopup(true)" role="button" class="opacity-75">Privacy and Policy</li>
+                </ul>
+            </div>
+            <div data-aos="fade-up" data-aos-duration="500" data-aos-delay="600" class="col-6 col-md-2">
+                <ul class="d-flex flex-column gap-2 text-white small">
+                    <li class="fw-semibold mb-1 fs-6">Customer</li>
+                    <li onclick="togglePopup(true)" role="button" class="opacity-75">Voucher</li>
+                    <li onclick="togglePopup(true)" role="button" class="opacity-75">Order Track</li>
+                </ul>
+            </div>
+            <div data-aos="fade-up" data-aos-duration="500" data-aos-delay="700" class="col-6 col-md-2">
+                <ul class="d-flex flex-column gap-2 text-white small">
+                    <li class="fw-semibold mb-1 fs-6">Products</li>
+                    <li onclick="togglePopup(true)" role="button" class="opacity-75">Sale</li>
+                    <li><a href="collection.html" class="text-white text-decoration-none opacity-75">New Collections</a></li>
+                </ul>
+            </div>
+            <div data-aos="fade-up" data-aos-duration="500" data-aos-delay="800" class="col-12 col-md-4 d-flex flex-column align-items-center align-items-md-start gap-2">
+                <a href="index.html" class="text-decoration-none text-white"><h1 class="logo fs-4 m-0">Treadwear.co</h1></a>
+                <h2 class="fw-semibold fs-6 m-0">Follow Us</h2>
+                <div class="d-flex align-items-center gap-3 mt-1">
+                    <a href="#" class="text-white"><i class="bi bi-instagram fs-4"></i></a>
+                    <a href="#" class="text-white"><i class="bi bi-facebook fs-4"></i></a>
+                    <a href="#" class="text-white"><i class="bi bi-youtube fs-4"></i></a>
+                    <a href="#" class="text-white"><i class="bi bi-tiktok fs-4"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Feature Popup Modal -->
+    <div id="popup" class="position-fixed top-0 start-0 w-100 h-100 d-none justify-content-center align-items-center" style="background-color: rgba(0,0,0,0.65); z-index: 2000;" onclick="togglePopup(false)">
+        <div class="bg-black text-center p-4 rounded-3 shadow-lg d-flex flex-column align-items-center" style="max-width: 360px;" onclick="event.stopPropagation()">
+            <img src="assets/icons/gear-512.png" alt="Settings" class="gear-spin mb-3" style="width: 4rem;">
+            <h2 class="text-white fs-5 fw-bold mb-2">This feature is under development now</h2>
+            <p class="text-white-50 small mb-3">Sorry for the inconvenience</p>
+            <button onclick="togglePopup(false)" class="btn btn-danger btn-sm px-4 rounded-2">Close</button>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+        function togglePopup(show) {
+            const popup = document.getElementById('popup');
+            const body = document.body;
+            if (show) {
+                popup.classList.remove('d-none');
+                popup.classList.add('d-flex');
+                body.style.overflow = 'hidden';
+            } else {
+                popup.classList.add('d-none');
+                popup.classList.remove('d-flex');
+                body.style.overflow = '';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const sidebar = document.getElementById('sidebar');
+            const body = document.getElementById('body');
+            const nav = document.getElementById('nav');
+            const openButton = document.getElementById('hamburger');
+            const closeButton = document.getElementById('cross');
+
+            if (openButton && closeButton && sidebar) {
+                openButton.addEventListener('click', () => {
+                    sidebar.classList.remove('slide-out-left-active');
+                    sidebar.classList.add('slide-in-left-active');
+                    body.classList.add('overflow-y-hidden');
+                    if (nav) nav.classList.remove('pointer-events-none');
+                });
+            
+                closeButton.addEventListener('click', () => {
+                    sidebar.classList.remove('slide-in-left-active');
+                    sidebar.classList.add('slide-out-left-active');
+                    body.classList.remove('overflow-y-hidden');
+                    if (nav) nav.classList.add('pointer-events-none'); 
+                });
+            }
+        });
+    </script>
+    <script>
+        AOS.init();
+    </script>
+</body>
+</html>

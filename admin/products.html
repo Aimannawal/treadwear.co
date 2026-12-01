@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Treadwear Admin</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Local Fonts and Custom Styles -->
+    <link rel="stylesheet" href="../css/font.css">
+    <link rel="stylesheet" href="../css/style.css">
+
+</head>
+<body class="admin-body">
+
+    <!-- Backdrop for Mobile Sidebar -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" onclick="toggleSidebar(false)"></div>
+
+    <!-- Admin Sidebar -->
+    <aside id="adminSidebar" class="admin-sidebar">
+        <!-- Brand Header -->
+        <div class="px-4 py-4 border-bottom border-secondary border-opacity-25 d-flex justify-content-between align-items-center">
+            <div>
+                <a href="../index.html" class="text-decoration-none">
+                    <h1 class="logo text-white m-0" style="font-size: 1.3rem;">Treadwear.co</h1>
+                </a>
+            </div>
+            <button class="btn btn-sm text-secondary d-lg-none" onclick="toggleSidebar(false)">
+                <i class="bi bi-x-lg fs-5"></i>
+            </button>
+        </div>
+
+        <!-- Navigation Menu -->
+        <div class="px-3 py-3 flex-grow-1 overflow-y-auto no-scrollbar">
+            <div class="small text-secondary text-uppercase fw-semibold px-2 mb-2" style="font-size: 0.7rem;">Main Menu</div>
+            <nav class="d-flex flex-column gap-1">
+                <a href="index.html" class="nav-link-admin">
+                    <i class="bi bi-grid-1x2-fill"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="products.html" class="nav-link-admin active">
+                    <i class="bi bi-box-seam-fill"></i>
+                    <span>Products</span>
+                </a>
+                <a href="orders.html" class="nav-link-admin">
+                    <i class="bi bi-bag-check-fill"></i>
+                    <span>Orders</span>
+                </a>
+                <a href="customers.html" class="nav-link-admin">
+                    <i class="bi bi-people-fill"></i>
+                    <span>Customers</span>
+                </a>
+                <a href="blog.html" class="nav-link-admin">
+                    <i class="bi bi-journal-richtext"></i>
+                    <span>Blog & Lookbook</span>
+                </a>
+                <a href="vouchers.html" class="nav-link-admin">
+                    <i class="bi bi-ticket-perforated-fill"></i>
+                    <span>Vouchers</span>
+                </a>
+
+                <div class="small text-secondary text-uppercase fw-semibold px-2 mt-3 mb-2" style="font-size: 0.7rem;">System</div>
+                <a href="settings.html" class="nav-link-admin">
+                    <i class="bi bi-gear-fill"></i>
+                    <span>Store Settings</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- Sidebar Footer -->
+        <div class="p-3 border-top border-secondary border-opacity-25 bg-black bg-opacity-25">
+            <a href="../index.html" class="btn btn-outline-light btn-sm w-100 d-flex justify-content-center align-items-center gap-2 mb-3 py-2 rounded-0">
+                <i class="bi bi-box-arrow-up-right"></i>
+                <span class="small fw-medium">View Live Store</span>
+            </a>
+
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                    <img src="../assets/images/reviewer-1.png" alt="Admin" class="rounded-circle" style="width: 34px; height: 34px; object-fit: cover;">
+                    <div style="line-height: 1.2;">
+                        <div class="small fw-semibold text-white">Rick Atsley</div>
+                        <div class="text-secondary" style="font-size: 0.72rem;">Admin</div>
+                    </div>
+                </div>
+                <a href="../login.html" class="text-secondary p-1" title="Sign Out">
+                    <i class="bi bi-box-arrow-right fs-5"></i>
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <main class="admin-main">
+        <!-- Top Header Bar -->
+        <header class="d-flex justify-content-between align-items-center pb-3 mb-4 border-bottom border-secondary border-opacity-25 flex-wrap gap-3">
+            <div class="d-flex align-items-center gap-3">
+                <button class="btn btn-outline-light btn-sm d-lg-none" onclick="toggleSidebar(true)">
+                    <i class="bi bi-list fs-5"></i>
+                </button>
+                <div>
+                    <h1 class="h3 fw-bold text-white m-0" style="font-family: 'Bebas Neue', sans-serif;">PRODUCT CATALOG & INVENTORY</h1>
+                    <p class="text-secondary small m-0">Manage streetwear apparel, stock levels, and pricing</p>
+                </div>
+            </div>
+
+            <button type="button" class="btn btn-light btn-sm px-3 py-2 rounded-0 fw-medium d-flex align-items-center gap-2" data-bs-toggle="modal" data-bs-target="#addProductModal">
+                <i class="bi bi-plus-lg"></i>
+                <span>Add Product</span>
+            </button>
+        </header>
+
+        <!-- Search & Filter Card -->
+        <div class="admin-card mb-4">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                <div class="d-flex align-items-center gap-2 flex-grow-1" style="max-width: 450px;">
+                    <div class="input-group">
+                        <span class="input-group-text bg-dark border-secondary text-secondary"><i class="bi bi-search"></i></span>
+                        <input type="text" id="productSearchInput" class="form-control form-control-dark" placeholder="Search product name or SKU..." onkeyup="filterProductTable()">
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-center gap-2">
+                    <select id="productCategoryFilter" class="form-select form-select-dark form-select-sm" style="width: 160px;" onchange="filterProductTable()">
+                        <option value="ALL">All Categories</option>
+                        <option value="Shirt">Shirt</option>
+                        <option value="Hoodie">Hoodie</option>
+                        <option value="Jacket">Jacket</option>
+                        <option value="Flannel">Flannel</option>
+                        <option value="Pants">Pants</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Table Card -->
+        <div class="admin-card">
+            <div class="table-responsive">
+                <table class="table table-dark-custom align-middle" id="productTable">
+                    <thead>
+                        <tr>
+                            <th style="width: 60px;">Image</th>
+                            <th>Product Name & SKU</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Status</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productTableBody">
+                        <tr data-category="Shirt">
+                            <td>
+                                <img src="../assets/images/detail-1.png" alt="" class="rounded border border-secondary" style="width: 46px; height: 46px; object-fit: cover;">
+                            </td>
+                            <td>
+                                <div class="fw-semibold text-white">Soft Green Oversized</div>
+                                <div class="text-secondary small">SKU: TW-SGO-01 • S, M, L, XL</div>
+                            </td>
+                            <td><span class="badge bg-secondary bg-opacity-25 text-white">Shirt</span></td>
+                            <td>
+                                <span class="fw-semibold">Rp 175.000</span>
+                                <span class="text-secondary small d-block"><s>Rp 350.000</s></span>
+                            </td>
+                            <td><span class="text-white font-monospace">38</span> <span class="text-secondary small">in stock</span></td>
+                            <td>
+                                <div class="form-check form-switch m-0">
+                                    <input class="form-check-input" type="checkbox" checked>
+                                </div>
+                            </td>
+                            <td class="text-end">
+                                <button class="btn btn-sm btn-outline-light me-1" onclick="editProductPrompt('Soft Green Oversized', 175000)"><i class="bi bi-pencil"></i></button>
+                                <button class="btn btn-sm btn-outline-secondary text-secondary" onclick="deleteProductRow(this)"><i class="bi bi-trash"></i></button>
+                            </td>
+                        </tr>
+
+                        <tr data-category="Shirt">
+                            <td>
+                                <img src="../assets/images/cloth-2.png" alt="" class="rounded border border-secondary" style="width: 46px; height: 46px; object-fit: cover;">
+                            </td>
+                            <td>
+                                <div class="fw-semibold text-white">Black Typography Streetwear Tee</div>
+                                <div class="text-secondary small">SKU: TW-BTS-02 • M, L, XL</div>
+                            </td>
+                            <td><span class="badge bg-secondary bg-opacity-25 text-white">Shirt</span></td>
+                            <td>
+                                <span class="fw-semibold">Rp 185.000</span>
+                            </td>
+                            <td><span class="text-white font-monospace">52</span> <span class="text-secondary small">in stock</span></td>
+                            <td>
+                                <div class="form-check form-switch m-0">
+                                    <input class="form-check-input" type="checkbox" checked>
+                                </div>
+                            </td>
+                            <td class="text-end">
+                                <button class="btn btn-sm btn-outline-light me-1" onclick="editProductPrompt('Black Typography Streetwear Tee', 185000)"><i class="bi bi-pencil"></i></button>
+                                <button class="btn btn-sm btn-outline-secondary text-secondary" onclick="deleteProductRow(this)"><i class="bi bi-trash"></i></button>
+                            </td>
+                        </tr>
+
+                        <tr data-category="Hoodie">
+                            <td>
+                                <img src="../assets/images/cloth-3.png" alt="" class="rounded border border-secondary" style="width: 46px; height: 46px; object-fit: cover;">
+                            </td>
+                            <td>
+                                <div class="fw-semibold text-white">Heavyweight Charcoal Hoodie</div>
+                                <div class="text-secondary small">SKU: TW-HCH-03 • S, M, L, XL</div>
+                            </td>
+                            <td><span class="badge bg-secondary bg-opacity-25 text-white">Hoodie</span></td>
+                            <td>
+                                <span class="fw-semibold">Rp 340.000</span>
+                            </td>
+                            <td><span class="text-white font-monospace">5</span> <span class="text-secondary small">in stock</span></td>
+                            <td>
+                                <div class="form-check form-switch m-0">
+                                    <input class="form-check-input" type="checkbox" checked>
+                                </div>
+                            </td>
+                            <td class="text-end">
+                                <button class="btn btn-sm btn-outline-light me-1" onclick="editProductPrompt('Heavyweight Charcoal Hoodie', 340000)"><i class="bi bi-pencil"></i></button>
+                                <button class="btn btn-sm btn-outline-secondary text-secondary" onclick="deleteProductRow(this)"><i class="bi bi-trash"></i></button>
+                            </td>
+                        </tr>
+
+                        <tr data-category="Jacket">
+                            <td>
+                                <img src="../assets/images/cloth-4.png" alt="" class="rounded border border-secondary" style="width: 46px; height: 46px; object-fit: cover;">
+                            </td>
+                            <td>
+                                <div class="fw-semibold text-white">Varsity Bomber Jacket Black</div>
+                                <div class="text-secondary small">SKU: TW-VBJ-04 • L, XL</div>
+                            </td>
+                            <td><span class="badge bg-secondary bg-opacity-25 text-white">Jacket</span></td>
+                            <td>
+                                <span class="fw-semibold">Rp 480.000</span>
+                            </td>
+                            <td><span class="text-secondary small font-monospace text-uppercase">Out of stock</span></td>
+                            <td>
+                                <div class="form-check form-switch m-0">
+                                    <input class="form-check-input" type="checkbox">
+                                </div>
+                            </td>
+                            <td class="text-end">
+                                <button class="btn btn-sm btn-outline-light me-1" onclick="editProductPrompt('Varsity Bomber Jacket Black', 480000)"><i class="bi bi-pencil"></i></button>
+                                <button class="btn btn-sm btn-outline-secondary text-secondary" onclick="deleteProductRow(this)"><i class="bi bi-trash"></i></button>
+                            </td>
+                        </tr>
+
+                        <tr data-category="Flannel">
+                            <td>
+                                <img src="../assets/images/cloth-5.png" alt="" class="rounded border border-secondary" style="width: 46px; height: 46px; object-fit: cover;">
+                            </td>
+                            <td>
+                                <div class="fw-semibold text-white">Retro Tartan Flannel Shirt</div>
+                                <div class="text-secondary small">SKU: TW-RTF-05 • M, L, XL</div>
+                            </td>
+                            <td><span class="badge bg-secondary bg-opacity-25 text-white">Flannel</span></td>
+                            <td>
+                                <span class="fw-semibold">Rp 260.000</span>
+                            </td>
+                            <td><span class="text-white font-monospace">19</span> <span class="text-secondary small">in stock</span></td>
+                            <td>
+                                <div class="form-check form-switch m-0">
+                                    <input class="form-check-input" type="checkbox" checked>
+                                </div>
+                            </td>
+                            <td class="text-end">
+                                <button class="btn btn-sm btn-outline-light me-1" onclick="editProductPrompt('Retro Tartan Flannel Shirt', 260000)"><i class="bi bi-pencil"></i></button>
+                                <button class="btn btn-sm btn-outline-secondary text-secondary" onclick="deleteProductRow(this)"><i class="bi bi-trash"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Add Product Modal -->
+    <div class="modal fade" id="addProductModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content modal-content-dark">
+                <div class="modal-header border-secondary border-opacity-25">
+                    <h5 class="modal-title fw-semibold text-white">Add New Streetwear Product</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <form onsubmit="handleAddNewProduct(event)">
+                    <div class="modal-body">
+                        <div class="row g-3">
+                            <div class="col-12 col-md-8">
+                                <label class="form-label small text-secondary">Product Name</label>
+                                <input type="text" id="newProdName" class="form-control form-control-dark" placeholder="e.g. Acid Wash Vintage Tee" required>
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <label class="form-label small text-secondary">Category</label>
+                                <select id="newProdCategory" class="form-select form-select-dark" required>
+                                    <option value="Shirt">Shirt</option>
+                                    <option value="Hoodie">Hoodie</option>
+                                    <option value="Jacket">Jacket</option>
+                                    <option value="Flannel">Flannel</option>
+                                    <option value="Pants">Pants</option>
+                                </select>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label class="form-label small text-secondary">Price (Rp)</label>
+                                <input type="number" id="newProdPrice" class="form-control form-control-dark" placeholder="175000" required>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label class="form-label small text-secondary">Stock</label>
+                                <input type="number" id="newProdStock" class="form-control form-control-dark" placeholder="50" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small text-secondary">Sizes</label>
+                                <div class="d-flex gap-3">
+                                    <div class="form-check"><input class="form-check-input" type="checkbox" checked><label class="form-check-label text-white small">S</label></div>
+                                    <div class="form-check"><input class="form-check-input" type="checkbox" checked><label class="form-check-label text-white small">M</label></div>
+                                    <div class="form-check"><input class="form-check-input" type="checkbox" checked><label class="form-check-label text-white small">L</label></div>
+                                    <div class="form-check"><input class="form-check-input" type="checkbox" checked><label class="form-check-label text-white small">XL</label></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-secondary border-opacity-25">
+                        <button type="button" class="btn btn-outline-light rounded-0" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-light rounded-0 fw-medium">Save Product</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 2100;">
+        <div id="liveToast" class="toast align-items-center text-bg-light border-0" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body fw-medium" id="toastMessage">Action completed</div>
+                <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <script>
+        function toggleSidebar(open) {
+            const sidebar = document.getElementById('adminSidebar');
+            const backdrop = document.getElementById('sidebarBackdrop');
+            if (open) {
+                sidebar.classList.add('show');
+                backdrop.classList.add('show');
+            } else {
+                sidebar.classList.remove('show');
+                backdrop.classList.remove('show');
+            }
+        }
+
+        function showToast(message) {
+            document.getElementById('toastMessage').innerText = message;
+            const toastEl = document.getElementById('liveToast');
+            const toast = new bootstrap.Toast(toastEl, { delay: 3000 });
+            toast.show();
+        }
+
+        function filterProductTable() {
+            const searchVal = document.getElementById('productSearchInput').value.toLowerCase();
+            const catVal = document.getElementById('productCategoryFilter').value;
+            const rows = document.querySelectorAll('#productTableBody tr');
+
+            rows.forEach(row => {
+                const text = row.innerText.toLowerCase();
+                const rowCat = row.getAttribute('data-category');
+                const matchesSearch = text.includes(searchVal);
+                const matchesCat = (catVal === 'ALL' || rowCat === catVal);
+                row.style.display = (matchesSearch && matchesCat) ? '' : 'none';
+            });
+        }
+
+        function handleAddNewProduct(e) {
+            e.preventDefault();
+            const name = document.getElementById('newProdName').value;
+            const cat = document.getElementById('newProdCategory').value;
+            const price = parseInt(document.getElementById('newProdPrice').value) || 0;
+            const stock = parseInt(document.getElementById('newProdStock').value) || 0;
+
+            const tbody = document.getElementById('productTableBody');
+            const newRow = document.createElement('tr');
+            newRow.setAttribute('data-category', cat);
+            newRow.innerHTML = `
+                <td>
+                    <img src="../assets/images/detail-2.png" alt="" class="rounded border border-secondary" style="width: 46px; height: 46px; object-fit: cover;">
+                </td>
+                <td>
+                    <div class="fw-semibold text-white">${name}</div>
+                    <div class="text-secondary small">SKU: TW-NEW-${Math.floor(10 + Math.random() * 89)} • S, M, L</div>
+                </td>
+                <td><span class="badge bg-secondary bg-opacity-25 text-white">${cat}</span></td>
+                <td><span class="fw-semibold">Rp ${price.toLocaleString('id-ID')}</span></td>
+                <td><span class="text-white font-monospace">${stock}</span> <span class="text-secondary small">in stock</span></td>
+                <td>
+                    <div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" checked></div>
+                </td>
+                <td class="text-end">
+                    <button class="btn btn-sm btn-outline-light me-1" onclick="editProductPrompt('${name}', ${price})"><i class="bi bi-pencil"></i></button>
+                    <button class="btn btn-sm btn-outline-secondary text-secondary" onclick="deleteProductRow(this)"><i class="bi bi-trash"></i></button>
+                </td>
+            `;
+            tbody.prepend(newRow);
+
+            const modalEl = document.getElementById('addProductModal');
+            const modal = bootstrap.Modal.getInstance(modalEl);
+            if (modal) modal.hide();
+
+            showToast(`Product "${name}" added to catalog!`);
+        }
+
+        function deleteProductRow(btn) {
+            if (confirm('Delete this product from catalog?')) {
+                btn.closest('tr').remove();
+                showToast('Product removed');
+            }
+        }
+
+        function editProductPrompt(name, oldPrice) {
+            const newPrice = prompt(`Update price for "${name}":`, oldPrice);
+            if (newPrice !== null && !isNaN(newPrice)) {
+                showToast(`Price updated to Rp ${parseInt(newPrice).toLocaleString('id-ID')}`);
+            }
+        }
+    </script>
+</body>
+</html>

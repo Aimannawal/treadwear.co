@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders - Treadwear Admin</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Local Fonts and Custom Styles -->
+    <link rel="stylesheet" href="../css/font.css">
+    <link rel="stylesheet" href="../css/style.css">
+
+</head>
+<body class="admin-body">
+
+    <!-- Backdrop for Mobile Sidebar -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" onclick="toggleSidebar(false)"></div>
+
+    <!-- Admin Sidebar -->
+    <aside id="adminSidebar" class="admin-sidebar">
+        <div class="px-4 py-4 border-bottom border-secondary border-opacity-25 d-flex justify-content-between align-items-center">
+            <div>
+                <a href="../index.html" class="text-decoration-none">
+                    <h1 class="logo text-white m-0" style="font-size: 1.3rem;">Treadwear.co</h1>
+                </a>
+            </div>
+            <button class="btn btn-sm text-secondary d-lg-none" onclick="toggleSidebar(false)">
+                <i class="bi bi-x-lg fs-5"></i>
+            </button>
+        </div>
+
+        <div class="px-3 py-3 flex-grow-1 overflow-y-auto no-scrollbar">
+            <div class="small text-secondary text-uppercase fw-semibold px-2 mb-2" style="font-size: 0.7rem;">Main Menu</div>
+            <nav class="d-flex flex-column gap-1">
+                <a href="index.html" class="nav-link-admin">
+                    <i class="bi bi-grid-1x2-fill"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="products.html" class="nav-link-admin">
+                    <i class="bi bi-box-seam-fill"></i>
+                    <span>Products</span>
+                </a>
+                <a href="orders.html" class="nav-link-admin active">
+                    <i class="bi bi-bag-check-fill"></i>
+                    <span>Orders</span>
+                </a>
+                <a href="customers.html" class="nav-link-admin">
+                    <i class="bi bi-people-fill"></i>
+                    <span>Customers</span>
+                </a>
+                <a href="blog.html" class="nav-link-admin">
+                    <i class="bi bi-journal-richtext"></i>
+                    <span>Blog & Lookbook</span>
+                </a>
+                <a href="vouchers.html" class="nav-link-admin">
+                    <i class="bi bi-ticket-perforated-fill"></i>
+                    <span>Vouchers</span>
+                </a>
+
+                <div class="small text-secondary text-uppercase fw-semibold px-2 mt-3 mb-2" style="font-size: 0.7rem;">System</div>
+                <a href="settings.html" class="nav-link-admin">
+                    <i class="bi bi-gear-fill"></i>
+                    <span>Store Settings</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="p-3 border-top border-secondary border-opacity-25 bg-black bg-opacity-25">
+            <a href="../index.html" class="btn btn-outline-light btn-sm w-100 d-flex justify-content-center align-items-center gap-2 mb-3 py-2 rounded-0">
+                <i class="bi bi-box-arrow-up-right"></i>
+                <span class="small fw-medium">View Live Store</span>
+            </a>
+
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                    <img src="../assets/images/reviewer-1.png" alt="Admin" class="rounded-circle" style="width: 34px; height: 34px; object-fit: cover;">
+                    <div style="line-height: 1.2;">
+                        <div class="small fw-semibold text-white">Rick Atsley</div>
+                        <div class="text-secondary" style="font-size: 0.72rem;">Admin</div>
+                    </div>
+                </div>
+                <a href="../login.html" class="text-secondary p-1" title="Sign Out">
+                    <i class="bi bi-box-arrow-right fs-5"></i>
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <main class="admin-main">
+        <header class="d-flex justify-content-between align-items-center pb-3 mb-4 border-bottom border-secondary border-opacity-25 flex-wrap gap-3">
+            <div class="d-flex align-items-center gap-3">
+                <button class="btn btn-outline-light btn-sm d-lg-none" onclick="toggleSidebar(true)">
+                    <i class="bi bi-list fs-5"></i>
+                </button>
+                <div>
+                    <h1 class="h3 fw-bold text-white m-0" style="font-family: 'Bebas Neue', sans-serif;">ORDERS & TRANSACTIONS</h1>
+                    <p class="text-secondary small m-0">Customer purchases, shipping status, and receipts</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Status Filter Pills & Search Card -->
+        <div class="admin-card mb-4">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                <ul class="nav nav-pills gap-1" id="orderStatusTabs">
+                    <li class="nav-item">
+                        <button class="nav-link active btn-sm text-white px-3 py-1 rounded-0" onclick="filterOrders('ALL', this)">All</button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link btn-sm text-secondary px-3 py-1 rounded-0" onclick="filterOrders('Processing', this)">Processing (1)</button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link btn-sm text-secondary px-3 py-1 rounded-0" onclick="filterOrders('Shipped', this)">Shipped (1)</button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link btn-sm text-secondary px-3 py-1 rounded-0" onclick="filterOrders('Delivered', this)">Delivered (2)</button>
+                    </li>
+                </ul>
+
+                <div class="input-group" style="max-width: 300px;">
+                    <span class="input-group-text bg-dark border-secondary text-secondary"><i class="bi bi-search"></i></span>
+                    <input type="text" id="orderSearchInput" class="form-control form-control-dark form-control-sm" placeholder="Search order ID or customer..." onkeyup="filterOrderSearch()">
+                </div>
+            </div>
+        </div>
+
+        <!-- Orders Table Card -->
+        <div class="admin-card">
+            <div class="table-responsive">
+                <table class="table table-dark-custom align-middle" id="ordersTable">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Date</th>
+                            <th>Items</th>
+                            <th>Total</th>
+                            <th>Payment</th>
+                            <th>Status</th>
+                            <th class="text-end">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr data-status="Processing">
+                            <td class="fw-bold text-white">#TW-1052</td>
+                            <td>
+                                <div class="fw-semibold">Gilbert Janong</div>
+                                <div class="text-secondary small">gilbert@gmail.com</div>
+                            </td>
+                            <td class="small opacity-75">17 Oct 2026</td>
+                            <td class="small">Soft Green Oversized (L) x 1</td>
+                            <td class="fw-semibold">Rp 175.000</td>
+                            <td><span class="badge bg-secondary bg-opacity-25 text-white font-monospace fw-normal">BCA VA</span></td>
+                            <td>
+                                <select class="form-select form-select-sm form-select-dark w-auto py-0" onchange="updateOrderStatusBadge(this)">
+                                    <option value="Processing" selected>Processing</option>
+                                    <option value="Shipped">Shipped</option>
+                                    <option value="Delivered">Delivered</option>
+                                    <option value="Cancelled">Cancelled</option>
+                                </select>
+                            </td>
+                            <td class="text-end">
+                                <button class="btn btn-sm btn-outline-light py-1 px-2" onclick="viewOrderModal('#TW-1052', 'Gilbert Janong', 'Soft Green Oversized (L) x 1', 'Rp 175.000', 'Processing', 'Jl. Sukajadi No. 12, Bandung')">View</button>
+                            </td>
+                        </tr>
+
+                        <tr data-status="Shipped">
+                            <td class="fw-bold text-white">#TW-1051</td>
+                            <td>
+                                <div class="fw-semibold">Kevin Durant</div>
+                                <div class="text-secondary small">kevin35@gmail.com</div>
+                            </td>
+                            <td class="small opacity-75">17 Oct 2026</td>
+                            <td class="small">Black Vintage Hoodie (XL) x 1</td>
+                            <td class="fw-semibold">Rp 320.000</td>
+                            <td><span class="badge bg-secondary bg-opacity-25 text-white font-monospace fw-normal">QRIS</span></td>
+                            <td>
+                                <select class="form-select form-select-sm form-select-dark w-auto py-0" onchange="updateOrderStatusBadge(this)">
+                                    <option value="Processing">Processing</option>
+                                    <option value="Shipped" selected>Shipped</option>
+                                    <option value="Delivered">Delivered</option>
+                                    <option value="Cancelled">Cancelled</option>
+                                </select>
+                            </td>
+                            <td class="text-end">
+                                <button class="btn btn-sm btn-outline-light py-1 px-2" onclick="viewOrderModal('#TW-1051', 'Kevin Durant', 'Black Vintage Hoodie (XL) x 1', 'Rp 320.000', 'Shipped', 'Jl. Senopati No. 88, Jakarta Selatan')">View</button>
+                            </td>
+                        </tr>
+
+                        <tr data-status="Delivered">
+                            <td class="fw-bold text-white">#TW-1050</td>
+                            <td>
+                                <div class="fw-semibold">Lebron James</div>
+                                <div class="text-secondary small">king23@gmail.com</div>
+                            </td>
+                            <td class="small opacity-75">16 Oct 2026</td>
+                            <td class="small">Cargo Street Pants (L) x 1</td>
+                            <td class="fw-semibold">Rp 280.000</td>
+                            <td><span class="badge bg-secondary bg-opacity-25 text-white font-monospace fw-normal">Mandiri</span></td>
+                            <td>
+                                <select class="form-select form-select-sm form-select-dark w-auto py-0" onchange="updateOrderStatusBadge(this)">
+                                    <option value="Processing">Processing</option>
+                                    <option value="Shipped">Shipped</option>
+                                    <option value="Delivered" selected>Delivered</option>
+                                    <option value="Cancelled">Cancelled</option>
+                                </select>
+                            </td>
+                            <td class="text-end">
+                                <button class="btn btn-sm btn-outline-light py-1 px-2" onclick="viewOrderModal('#TW-1050', 'Lebron James', 'Cargo Street Pants (L) x 1', 'Rp 280.000', 'Delivered', 'Jl. Darmo No. 4, Surabaya')">View</button>
+                            </td>
+                        </tr>
+
+                        <tr data-status="Delivered">
+                            <td class="fw-bold text-white">#TW-1049</td>
+                            <td>
+                                <div class="fw-semibold">Kai Cenat</div>
+                                <div class="text-secondary small">kai@amp.com</div>
+                            </td>
+                            <td class="small opacity-75">16 Oct 2026</td>
+                            <td class="small">Heavyweight Graphic Tee x 2</td>
+                            <td class="fw-semibold">Rp 350.000</td>
+                            <td><span class="badge bg-secondary bg-opacity-25 text-white font-monospace fw-normal">GoPay</span></td>
+                            <td>
+                                <select class="form-select form-select-sm form-select-dark w-auto py-0" onchange="updateOrderStatusBadge(this)">
+                                    <option value="Processing">Processing</option>
+                                    <option value="Shipped">Shipped</option>
+                                    <option value="Delivered" selected>Delivered</option>
+                                    <option value="Cancelled">Cancelled</option>
+                                </select>
+                            </td>
+                            <td class="text-end">
+                                <button class="btn btn-sm btn-outline-light py-1 px-2" onclick="viewOrderModal('#TW-1049', 'Kai Cenat', 'Heavyweight Graphic Tee x 2', 'Rp 350.000', 'Delivered', 'Jl. Malioboro No. 15, Yogyakarta')">View</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Order Detail Modal -->
+    <div class="modal fade" id="viewOrderModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-content-dark">
+                <div class="modal-header border-secondary border-opacity-25">
+                    <h5 class="modal-title fw-semibold text-white" id="modalOrderId">Order #TW-1052</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <div class="text-secondary small">Customer</div>
+                        <div class="fw-semibold text-white" id="modalOrderCustomer">Gilbert Janong</div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="text-secondary small">Shipping Address</div>
+                        <div class="text-white small" id="modalOrderAddress">Jl. Sukajadi No. 12, Bandung</div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="text-secondary small">Items Ordered</div>
+                        <div class="text-white small" id="modalOrderItems">Soft Green Oversized (L) x 1</div>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center p-3 rounded bg-black bg-opacity-30 border border-secondary border-opacity-25">
+                        <span class="text-secondary small">Total Paid</span>
+                        <span class="fw-bold text-white fs-5" id="modalOrderTotal">Rp 175.000</span>
+                    </div>
+                </div>
+                <div class="modal-footer border-secondary border-opacity-25">
+                    <button type="button" class="btn btn-outline-light rounded-0" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-light rounded-0" onclick="alert('Shipping label generated!'); bootstrap.Modal.getInstance(document.getElementById('viewOrderModal')).hide();">Print Shipping Label</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <script>
+        function toggleSidebar(open) {
+            const sidebar = document.getElementById('adminSidebar');
+            const backdrop = document.getElementById('sidebarBackdrop');
+            if (open) {
+                sidebar.classList.add('show');
+                backdrop.classList.add('show');
+            } else {
+                sidebar.classList.remove('show');
+                backdrop.classList.remove('show');
+            }
+        }
+
+        function filterOrders(status, btn) {
+            document.querySelectorAll('#orderStatusTabs .nav-link').forEach(b => {
+                b.classList.remove('active', 'text-white');
+                b.classList.add('text-secondary');
+            });
+            btn.classList.add('active', 'text-white');
+            btn.classList.remove('text-secondary');
+
+            const rows = document.querySelectorAll('#ordersTable tbody tr');
+            rows.forEach(r => {
+                const rowStatus = r.getAttribute('data-status');
+                r.style.display = (status === 'ALL' || rowStatus === status) ? '' : 'none';
+            });
+        }
+
+        function filterOrderSearch() {
+            const query = document.getElementById('orderSearchInput').value.toLowerCase();
+            const rows = document.querySelectorAll('#ordersTable tbody tr');
+            rows.forEach(r => {
+                r.style.display = r.innerText.toLowerCase().includes(query) ? '' : 'none';
+            });
+        }
+
+        function updateOrderStatusBadge(selectEl) {
+            const newStatus = selectEl.value;
+            selectEl.closest('tr').setAttribute('data-status', newStatus);
+        }
+
+        function viewOrderModal(id, cust, items, total, status, address) {
+            document.getElementById('modalOrderId').innerText = 'Order ' + id;
+            document.getElementById('modalOrderCustomer').innerText = cust;
+            document.getElementById('modalOrderAddress').innerText = address;
+            document.getElementById('modalOrderItems').innerText = items;
+            document.getElementById('modalOrderTotal').innerText = total;
+
+            const modal = new bootstrap.Modal(document.getElementById('viewOrderModal'));
+            modal.show();
+        }
+    </script>
+</body>
+</html>

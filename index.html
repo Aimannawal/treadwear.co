@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Custom Fonts & Styles -->
+    <link rel="stylesheet" href="css/font.css">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <title>Home - Treadwear.co</title>
+</head>
+<body id="body">
+    <div class="w-100 overflow-hidden position-relative">
+    
+    <!-- Mobile Sidebar Nav -->
+    <div id="nav" class="w-100 vh-100 overflow-x-hidden position-fixed d-inline d-sm-none pointer-events-none" style="z-index: 1050;">
+        <div id="sidebar" class="position-absolute end-0 bg-white w-100 h-100 px-4 slide-out-active" style="pointer-events: auto;">
+            <div class="d-flex justify-content-end pt-4">
+                <button id="cross" class="btn p-0 border-0"><img src="assets/icons/close-icon.svg" alt="Close" style="width: 1.5rem;"></button>
+            </div>
+            <a href="index.html" class="text-decoration-none"><h1 class="text-black text-center logo my-4" style="font-size: 1.8rem;">Treadwear.co</h1></a>
+            <div class="d-flex align-items-center gap-3 my-4">
+                <div class="d-flex align-items-center flex-grow-1 px-3 py-2 bg-transparent border border-black">
+                    <img src="assets/icons/search.svg" alt="Search" style="width: 1.2rem;">
+                    <input type="text" placeholder="Search" class="ms-2 w-100 text-black border-0 bg-transparent" style="outline: none;" />
+                </div>
+                <div>
+                    <a href="bag.html">
+                        <img src="assets/icons/bag-icon-black.svg" alt="Bag" style="width: 2rem;">
+                    </a>
+                </div>
+            </div>
+            <ul class="d-flex flex-column gap-4 text-black fw-semibold fs-5 mt-4">
+                <li><a href="about.html" class="text-decoration-none text-dark">About us</a></li>
+                <li><a href="dashboard.html" class="text-decoration-none text-dark">Product</a></li>
+                <li onclick="togglePopup(true)" style="cursor: pointer;">Promo</li>
+                <li><a href="blog.html" class="text-decoration-none text-dark">Blog</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <div class="hero position-relative" id="hero">
+        <nav class="d-flex justify-content-between align-items-center position-relative" style="padding: clamp(1.5rem, 4.4vw, 4rem) clamp(1.5rem, 11.6vw, 10rem);">
+            <div class="d-flex align-items-center gap-4">
+                <div data-aos="fade-right" data-aos-duration="500">
+                    <a href="index.html" class="text-decoration-none"><h1 class="text-white logo m-0" style="font-size: clamp(1.2rem, 1.3vw, 1.8rem);">Treadwear.co</h1></a>
+                </div>
+                <div class="d-none d-sm-inline">
+                    <ul class="d-flex gap-4 text-white m-0" style="font-size: clamp(0.85rem, 0.95vw, 1.1rem);">
+                        <li data-aos="fade-right" data-aos-duration="500" data-aos-delay="50"><a href="about.html" class="text-decoration-none text-white">About us</a></li>
+                        <li data-aos="fade-right" data-aos-duration="500" data-aos-delay="100"><a href="dashboard.html" class="text-decoration-none text-white">Product</a></li>
+                        <li data-aos="fade-right" data-aos-duration="500" data-aos-delay="150" onclick="togglePopup(true)" role="button">Promo</li>
+                        <li data-aos="fade-right" data-aos-duration="500" data-aos-delay="200"><a href="blog.html" class="text-decoration-none text-white">Blog</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="d-none d-sm-flex align-items-center gap-4">
+                <div data-aos="fade-left" data-aos-duration="500" data-aos-delay="100" class="d-flex align-items-center px-3 py-1 bg-transparent border border-white" style="width: 16.25vw; min-width: 180px; height: 2.9vw; min-height: 38px;">
+                    <svg viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 1rem; height: 1rem; cursor: pointer;">
+                        <path d="M16.031 14.617L20.314 18.899L18.899 20.314L14.617 16.031C13.0237 17.3082 11.042 18.0029 9 18C4.032 18 0 13.968 0 9C0 4.032 4.032 0 9 0C13.968 0 18 4.032 18 9C18.0029 11.042 17.3082 13.0237 16.031 14.617ZM14.025 13.875C15.2938 12.5697 16.0025 10.8204 16 9C16 5.133 12.867 2 9 2C5.133 2 2 5.133 2 9C2 12.867 5.133 16 9 16C10.8204 16.0025 12.5697 15.2938 13.875 14.025L14.025 13.875Z" fill="#FFF"/>
+                    </svg>
+                    <input type="text" placeholder="Search" class="w-100 ms-2 text-white bg-transparent border-0" style="outline: none; font-size: 0.95vw;" />
+                </div>
+                <div data-aos="fade-left" data-aos-duration="500">
+                    <a href="bag.html">
+                        <img src="assets/icons/bag-icon.svg" alt="Bag" style="width: 1.8vw; min-width: 22px;">
+                    </a>
+                </div>
+            </div>
+            <button id="hamburger" class="btn p-0 border-0 d-inline d-sm-none"><img src="assets/icons/hamburger.svg" alt="Menu"></button>
+        </nav>
+
+        <section style="padding: clamp(1rem, 5.3vw, 4rem) clamp(1.5rem, 11.6vw, 10rem);">
+            <div class="w-100">
+                <div class="d-flex flex-column gap-3" style="max-width: 650px;">
+                    <h1 data-aos="fade-right" data-aos-duration="500" data-aos-delay="250" class="text-white m-0" style="font-size: clamp(2.5rem, 5.2vw, 4.8rem); line-height: 1.05; letter-spacing: 0.05rem;">
+                        Number 1 Streetwear brand in Asia
+                    </h1>
+                    <p data-aos="fade-right" data-aos-duration="500" data-aos-delay="300" class="text-white text-justify m-0" style="font-size: clamp(0.85rem, 0.95vw, 1.05rem); max-width: 480px;">
+                        Treadwear is the ultimate streetwear brand in Asia, blending bold designs with urban culture. Stay ahead of the trend with their iconic, cutting-edge fashion made for the streets.
+                    </p>
+                    <div data-aos="fade-right" data-aos-duration="500" data-aos-delay="350" class="position-relative mt-3" style="width: fit-content;">
+                        <a href="about.html" class="btn bg-white text-dark fw-medium rounded-0 px-4 py-2 position-relative btn-offset-btn text-decoration-none d-inline-block">
+                            Learn More <span class="arrow fw-bold ms-1">&rarr;</span>
+                        </a>
+                        <div class="btn-offset-box"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Section 2: Bg Man -->
+    <section class="d-flex justify-content-center align-items-center position-relative" id="bg-man">
+        <div style="padding: 0 clamp(1.5rem, 11.6vw, 10rem);">
+            <div class="d-flex flex-column justify-content-center align-items-center text-center gap-3">
+                <h1 data-aos="fade-up" data-aos-duration="500" data-aos-delay="150" class="text-white m-0" style="font-size: clamp(2.5rem, 5.2vw, 4.8rem); letter-spacing: 0.15rem; line-height: 1.1;">
+                    New Product Out Now
+                </h1>
+                <p data-aos="fade-up" data-aos-duration="500" data-aos-delay="200" class="text-white fw-medium m-0" style="font-size: clamp(0.85rem, 0.95vw, 1.1rem);">
+                    New edition for winter
+                </p>
+                <div data-aos="fade-right" data-aos-duration="500" data-aos-delay="350" class="position-relative mt-2" style="width: fit-content;">
+                    <a href="dashboard.html" class="btn bg-white text-dark fw-medium rounded-0 px-4 py-2 position-relative btn-offset-btn text-decoration-none d-inline-block">
+                        Shop Now <span class="arrow fw-bold ms-1">&rarr;</span>
+                    </a>
+                    <div class="btn-offset-box"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: About Us Preview -->
+    <section id="aboutus" class="position-relative text-white" style="padding-top: clamp(3rem, 7.8vw, 6rem);">
+        <div class="container-fluid">
+            <div class="d-flex justify-content-center align-items-center">
+                <div class="d-flex flex-column justify-content-center align-items-center text-center gap-3" style="max-width: 650px;">
+                    <a href="index.html" class="text-decoration-none text-white">
+                        <h1 data-aos="fade-up" data-aos-duration="500" data-aos-delay="150" class="m-0" style="font-size: clamp(2rem, 3.3vw, 3.2rem);">Treadwear.co</h1>
+                    </a>
+                    <p data-aos="fade-up" data-aos-duration="500" data-aos-delay="200" class="m-0" style="font-size: clamp(0.85rem, 0.95vw, 1.05rem); line-height: 1.6;">
+                        Treadwear is an Indonesian fashion brand that provides high quality and trendy casual clothing with a modern fashion style. Focusing on young people with an urban lifestyle, Treadwear always follows current fashion trends and is committed to always being the number 1 streetwear brand in Asia
+                    </p>
+                    <div data-aos="fade-right" data-aos-duration="500" data-aos-delay="350" class="position-relative mt-3" style="width: fit-content;">
+                        <a href="about.html" class="btn bg-white text-dark fw-medium rounded-0 px-4 py-2 position-relative btn-offset-btn text-decoration-none d-inline-block">
+                            Learn More <span class="arrow fw-bold ms-1">&rarr;</span>
+                        </a>
+                        <div class="btn-offset-box"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <h1 data-aos="fade-zoom-in" data-aos-easing="ease-in-back" data-aos-delay="300" data-aos-offset="0" class="position-absolute top-50 start-50 translate-middle fw-bold shadow__text m-0 text-text_dark pointer-events-none" style="font-size: clamp(5rem, 13vw, 14rem); z-index: -1;">
+            Treadwear
+        </h1>
+    </section>
+
+    <!-- Section 4: Best Seller Slider -->
+    <section id="product" class="position-relative text-white" style="padding-top: clamp(3.5rem, 7.8vw, 6rem); padding-left: clamp(1.5rem, 11.6vw, 10rem); padding-right: clamp(1.5rem, 11.6vw, 10rem);">
+        <div class="position-relative d-flex flex-column gap-4">
+            <div class="position-relative d-flex align-items-center">
+                <h1 data-aos="fade-right" data-aos-duration="500" data-aos-delay="300" class="m-0" style="font-size: clamp(2rem, 3.3vw, 3.5rem);">Best Seller</h1>
+                <h1 data-aos="fade-right" data-aos-duration="500" data-aos-delay="200" class="position-absolute text-text_dark shadow__text fw-bold m-0 pointer-events-none" style="font-size: clamp(4rem, 7.8vw, 8rem); z-index: -1; letter-spacing: 0.5rem; left: 0;">BEST</h1>
+            </div>
+
+            <!-- Slider Container -->
+            <div id="sliderContainer" class="d-flex gap-3 gap-md-4 w-100 overflow-x-auto no-scrollbar" style="scroll-snap-type: x mandatory;">
+
+                <!-- Product Cards 1 to 8 -->
+                <!-- Card 1 -->
+                <div data-aos="fade-up" data-aos-duration="500" data-aos-delay="400" class="flex-shrink-0" style="width: clamp(180px, 18.4vw, 260px); scroll-snap-align: start;">
+                    <div class="d-flex flex-column gap-3">
+                        <div class="overflow-hidden">
+                            <img class="w-100 object-fit-cover transition" style="height: clamp(240px, 26.3vw, 360px);" src="assets/images/item-1.png" alt="Black Elegant Shirt">
+                        </div>
+                        <div class="d-flex flex-column gap-1">
+                            <p class="fw-semibold m-0 text-truncate" style="font-size: clamp(0.95rem, 1.25vw, 1.2rem);">Black Elegant Shirt</p>
+                            <div class="d-flex align-items-center gap-2">
+                                <p class="m-0 fw-medium" style="font-size: clamp(0.85rem, 1.2vw, 1.1rem);">Rp. 175.000</p>
+                                <p class="m-0 opacity-50" style="font-size: clamp(0.75rem, 1vw, 0.95rem);"><s>Rp. 350.000</s></p>
+                            </div>
+                        </div>
+                        <div>
+                            <a href="detail.html" class="text-white text-decoration-underline" style="font-size: clamp(0.8rem, 0.94vw, 0.95rem);">
+                                Shop Now <span class="ms-1">&rarr;</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div data-aos="fade-up" data-aos-duration="500" data-aos-delay="450" class="flex-shrink-0" style="width: clamp(180px, 18.4vw, 260px); scroll-snap-align: start;">
+                    <div class="d-flex flex-column gap-3">
+                        <div class="overflow-hidden">
+                            <img class="w-100 object-fit-cover transition" style="height: clamp(240px, 26.3vw, 360px);" src="assets/images/item-2.png" alt="B & W Oversize Shirt">
+                        </div>
+                        <div class="d-flex flex-column gap-1">
+                            <p class="fw-semibold m-0 text-truncate" style="font-size: clamp(0.95rem, 1.25vw, 1.2rem);">B & W Oversize Shirt</p>
+                            <div class="d-flex align-items-center gap-2">
+                                <p class="m-0 fw-medium" style="font-size: clamp(0.85rem, 1.2vw, 1.1rem);">Rp. 175.000</p>
+                                <p class="m-0 opacity-50" style="font-size: clamp(0.75rem, 1vw, 0.95rem);"><s>Rp. 350.000</s></p>
+                            </div>
+                        </div>
+                        <div>
+                            <a href="detail.html" class="text-white text-decoration-underline" style="font-size: clamp(0.8rem, 0.94vw, 0.95rem);">
+                                Shop Now <span class="ms-1">&rarr;</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div data-aos="fade-up" data-aos-duration="500" data-aos-delay="500" class="flex-shrink-0" style="width: clamp(180px, 18.4vw, 260px); scroll-snap-align: start;">
+                    <div class="d-flex flex-column gap-3">
+                        <div class="overflow-hidden">
+                            <img class="w-100 object-fit-cover transition" style="height: clamp(240px, 26.3vw, 360px);" src="assets/images/item-3.png" alt="Soft Green Oversized">
+                        </div>
+                        <div class="d-flex flex-column gap-1">
+                            <p class="fw-semibold m-0 text-truncate" style="font-size: clamp(0.95rem, 1.25vw, 1.2rem);">Soft Green Oversized</p>
+                            <div class="d-flex align-items-center gap-2">
+                                <p class="m-0 fw-medium" style="font-size: clamp(0.85rem, 1.2vw, 1.1rem);">Rp. 175.000</p>
+                                <p class="m-0 opacity-50" style="font-size: clamp(0.75rem, 1vw, 0.95rem);"><s>Rp. 350.000</s></p>
+                            </div>
+                        </div>
+                        <div>
+                            <a href="detail.html" class="text-white text-decoration-underline" style="font-size: clamp(0.8rem, 0.94vw, 0.95rem);">
+                                Shop Now <span class="ms-1">&rarr;</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div data-aos="fade-up" data-aos-duration="500" data-aos-delay="550" class="flex-shrink-0" style="width: clamp(180px, 18.4vw, 260px); scroll-snap-align: start;">
+                    <div class="d-flex flex-column gap-3">
+                        <div class="overflow-hidden">
+                            <img class="w-100 object-fit-cover transition" style="height: clamp(240px, 26.3vw, 360px);" src="assets/images/item-4.png" alt="Clean White Shirt">
+                        </div>
+                        <div class="d-flex flex-column gap-1">
+                            <p class="fw-semibold m-0 text-truncate" style="font-size: clamp(0.95rem, 1.25vw, 1.2rem);">Clean White Shirt</p>
+                            <div class="d-flex align-items-center gap-2">
+                                <p class="m-0 fw-medium" style="font-size: clamp(0.85rem, 1.2vw, 1.1rem);">Rp. 175.000</p>
+                                <p class="m-0 opacity-50" style="font-size: clamp(0.75rem, 1vw, 0.95rem);"><s>Rp. 350.000</s></p>
+                            </div>
+                        </div>
+                        <div>
+                            <a href="detail.html" class="text-white text-decoration-underline" style="font-size: clamp(0.8rem, 0.94vw, 0.95rem);">
+                                Shop Now <span class="ms-1">&rarr;</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div data-aos="fade-up" data-aos-duration="500" data-aos-delay="600" class="flex-shrink-0" style="width: clamp(180px, 18.4vw, 260px); scroll-snap-align: start;">
+                    <div class="d-flex flex-column gap-3">
+                        <div class="overflow-hidden">
+                            <img class="w-100 object-fit-cover transition" style="height: clamp(240px, 26.3vw, 360px);" src="assets/images/item-5.png" alt="Grey Oversized Polo">
+                        </div>
+                        <div class="d-flex flex-column gap-1">
+                            <p class="fw-semibold m-0 text-truncate" style="font-size: clamp(0.95rem, 1.25vw, 1.2rem);">Grey Oversized Polo Shirt</p>
+                            <div class="d-flex align-items-center gap-2">
+                                <p class="m-0 fw-medium" style="font-size: clamp(0.85rem, 1.2vw, 1.1rem);">Rp. 175.000</p>
+                                <p class="m-0 opacity-50" style="font-size: clamp(0.75rem, 1vw, 0.95rem);"><s>Rp. 350.000</s></p>
+                            </div>
+                        </div>
+                        <div>
+                            <a href="detail.html" class="text-white text-decoration-underline" style="font-size: clamp(0.8rem, 0.94vw, 0.95rem);">
+                                Shop Now <span class="ms-1">&rarr;</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div data-aos="fade-up" data-aos-duration="500" data-aos-delay="650" class="flex-shrink-0" style="width: clamp(180px, 18.4vw, 260px); scroll-snap-align: start;">
+                    <div class="d-flex flex-column gap-3">
+                        <div class="overflow-hidden">
+                            <img class="w-100 object-fit-cover transition" style="height: clamp(240px, 26.3vw, 360px);" src="assets/images/item-6.png" alt="Twisting Oversized Shirt">
+                        </div>
+                        <div class="d-flex flex-column gap-1">
+                            <p class="fw-semibold m-0 text-truncate" style="font-size: clamp(0.95rem, 1.25vw, 1.2rem);">Twisting Oversized Shirt</p>
+                            <div class="d-flex align-items-center gap-2">
+                                <p class="m-0 fw-medium" style="font-size: clamp(0.85rem, 1.2vw, 1.1rem);">Rp. 175.000</p>
+                                <p class="m-0 opacity-50" style="font-size: clamp(0.75rem, 1vw, 0.95rem);"><s>Rp. 350.000</s></p>
+                            </div>
+                        </div>
+                        <div>
+                            <a href="detail.html" class="text-white text-decoration-underline" style="font-size: clamp(0.8rem, 0.94vw, 0.95rem);">
+                                Shop Now <span class="ms-1">&rarr;</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 7 -->
+                <div data-aos="fade-up" data-aos-duration="500" data-aos-delay="700" class="flex-shrink-0" style="width: clamp(180px, 18.4vw, 260px); scroll-snap-align: start;">
+                    <div class="d-flex flex-column gap-3">
+                        <div class="overflow-hidden">
+                            <img class="w-100 object-fit-cover transition" style="height: clamp(240px, 26.3vw, 360px);" src="assets/images/item-7.png" alt="Pink Art Clean Shirt">
+                        </div>
+                        <div class="d-flex flex-column gap-1">
+                            <p class="fw-semibold m-0 text-truncate" style="font-size: clamp(0.95rem, 1.25vw, 1.2rem);">Pink Art Clean Shirt</p>
+                            <div class="d-flex align-items-center gap-2">
+                                <p class="m-0 fw-medium" style="font-size: clamp(0.85rem, 1.2vw, 1.1rem);">Rp. 175.000</p>
+                                <p class="m-0 opacity-50" style="font-size: clamp(0.75rem, 1vw, 0.95rem);"><s>Rp. 350.000</s></p>
+                            </div>
+                        </div>
+                        <div>
+                            <a href="detail.html" class="text-white text-decoration-underline" style="font-size: clamp(0.8rem, 0.94vw, 0.95rem);">
+                                Shop Now <span class="ms-1">&rarr;</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 8 -->
+                <div data-aos="fade-up" data-aos-duration="500" data-aos-delay="750" class="flex-shrink-0" style="width: clamp(180px, 18.4vw, 260px); scroll-snap-align: start;">
+                    <div class="d-flex flex-column gap-3">
+                        <div class="overflow-hidden">
+                            <img class="w-100 object-fit-cover transition" style="height: clamp(240px, 26.3vw, 360px);" src="assets/images/item-8.png" alt="Classy Cream Shirt">
+                        </div>
+                        <div class="d-flex flex-column gap-1">
+                            <p class="fw-semibold m-0 text-truncate" style="font-size: clamp(0.95rem, 1.25vw, 1.2rem);">Classy Cream Shirt</p>
+                            <div class="d-flex align-items-center gap-2">
+                                <p class="m-0 fw-medium" style="font-size: clamp(0.85rem, 1.2vw, 1.1rem);">Rp. 175.000</p>
+                                <p class="m-0 opacity-50" style="font-size: clamp(0.75rem, 1vw, 0.95rem);"><s>Rp. 350.000</s></p>
+                            </div>
+                        </div>
+                        <div>
+                            <a href="detail.html" class="text-white text-decoration-underline" style="font-size: clamp(0.8rem, 0.94vw, 0.95rem);">
+                                Shop Now <span class="ms-1">&rarr;</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Navigation Buttons -->
+            <button data-aos="fade-left" data-aos-duration="500" data-aos-delay="950" id="nextBtn" class="position-absolute end-0 top-50 translate-middle-y d-none d-sm-flex justify-content-center align-items-center btn bg-white text-dark rounded-0 fw-bold border-0 fs-3 shadow" style="width: 4.7vw; height: 5.8vw; z-index: 10;">
+                &#10095;
+            </button>
+            <button data-aos="fade-right" data-aos-duration="500" data-aos-delay="950" id="prevBtn" class="position-absolute start-0 top-50 translate-middle-y d-none d-sm-flex justify-content-center align-items-center btn bg-white text-dark rounded-0 fw-bold border-0 fs-3 shadow" style="width: 4.7vw; height: 5.8vw; z-index: 10;">
+                &#10094;
+            </button>
+        </div>
+    </section>
+
+    <!-- Section 5: Best Offer -->
+    <section id="promo" class="text-white position-relative" style="padding-top: clamp(3.5rem, 7.8vw, 6rem); padding-left: clamp(1.5rem, 11.6vw, 10rem); padding-right: clamp(1.5rem, 11.6vw, 10rem);">
+        <div class="w-100 position-relative d-flex justify-content-center align-items-center text-center my-3" style="min-height: 9.3vw;">
+            <h1 data-aos="fade-up" data-aos-duration="500" data-aos-delay="200" class="m-0" style="font-size: clamp(2rem, 3.3vw, 3.5rem);">Best Offer</h1>
+            <h1 data-aos="fade-up" data-aos-duration="500" data-aos-delay="300" class="position-absolute text-text_dark shadow__text fw-bold m-0 pointer-events-none" style="font-size: clamp(4rem, 7.8vw, 8rem); z-index: -1; letter-spacing: 0.5rem;">OFFER</h1>
+        </div>
+
+        <div class="row g-3 g-md-4 mt-2">
+            <!-- Left Large Card -->
+            <div data-aos="fade-right" data-aos-duration="500" data-aos-delay="400" class="col-12 col-lg-5">
+                <div class="position-relative w-100 h-100" style="min-height: clamp(320px, 33vw, 500px);">
+                    <img src="assets/images/offer-1.png" alt="Where Dreams Meet Culture" class="w-100 h-100 object-fit-cover position-absolute top-0 start-0">
+                    <div class="position-relative p-4 p-md-5 d-flex flex-column gap-3" style="max-width: 320px; z-index: 2;">
+                        <h1 class="m-0" style="font-size: clamp(1.8rem, 2.5vw, 2.5rem); line-height: 1.1;">Where Dreams Meet Culture</h1>
+                        <div class="position-relative" style="width: fit-content;">
+                            <a href="dashboard.html" class="btn bg-white text-dark fw-medium rounded-0 px-4 py-2 position-relative btn-offset-btn text-decoration-none d-inline-block">
+                                Shop Now <span class="arrow fw-bold ms-1">&rarr;</span>
+                            </a>
+                            <div class="btn-offset-box"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side (Upper & Lower) -->
+            <div class="col-12 col-lg-7 d-flex flex-column gap-3 gap-md-4">
+                <!-- Upper Card -->
+                <div data-aos="fade-left" data-aos-duration="500" data-aos-delay="450" class="position-relative w-100 flex-grow-1" style="min-height: 180px;">
+                    <img src="assets/images/offer-2.png" alt="Enchanting Styles" class="w-100 h-100 object-fit-cover position-absolute top-0 start-0">
+                    <div class="position-relative p-4 d-flex flex-column justify-content-center gap-3" style="max-width: 360px; min-height: 180px; z-index: 2;">
+                        <h1 class="m-0" style="font-size: clamp(1.4rem, 2vw, 2rem); line-height: 1.1;">Enchanting Styles for Every Woman</h1>
+                        <div class="position-relative" style="width: fit-content;">
+                            <a href="dashboard.html" class="btn bg-white text-dark fw-medium rounded-0 px-4 py-2 position-relative btn-offset-btn text-decoration-none d-inline-block">
+                                Shop Now <span class="arrow fw-bold ms-1">&rarr;</span>
+                            </a>
+                            <div class="btn-offset-box"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lower Split Cards -->
+                <div class="row g-3 g-md-4">
+                    <!-- Lower Left Card -->
+                    <div data-aos="fade-up" data-aos-duration="500" data-aos-delay="500" class="col-12 col-md-7">
+                        <div class="position-relative w-100 h-100" style="min-height: 180px;">
+                            <img src="assets/images/offer-3.png" alt="Warm Hoodie" class="w-100 h-100 object-fit-cover position-absolute top-0 start-0">
+                            <div class="position-relative p-4 d-flex flex-column justify-content-center gap-2" style="max-width: 250px; min-height: 180px; z-index: 2;">
+                                <h1 class="m-0" style="font-size: clamp(1.4rem, 2vw, 2rem); line-height: 1.1;">Warm Hoodie for Winter</h1>
+                                <div class="position-relative" style="width: fit-content;">
+                                    <a href="dashboard.html" class="btn bg-white text-dark fw-medium rounded-0 px-3 py-2 position-relative btn-offset-btn text-decoration-none d-inline-block">
+                                        Shop Now <span class="arrow fw-bold ms-1">&rarr;</span>
+                                    </a>
+                                    <div class="btn-offset-box"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Lower Right 50% Card -->
+                    <div data-aos="fade-left" data-aos-duration="500" data-aos-delay="550" class="col-12 col-md-5">
+                        <div class="d-flex flex-column align-items-center justify-content-center text-center p-4 text-dark h-100" style="background-color: #D4D7DC; min-height: 180px;">
+                            <div class="d-flex align-items-baseline mb-1">
+                                <h1 class="m-0 text-dark" style="font-size: clamp(3rem, 4vw, 4.5rem); line-height: 0.9;">50</h1>
+                                <span class="fs-2 fw-bold ms-1">%</span>
+                            </div>
+                            <h2 class="fs-4 text-dark mb-3 fw-bold">Off</h2>
+                            <div class="position-relative" style="width: fit-content;">
+                                <a href="dashboard.html" class="btn bg-white text-dark fw-medium rounded-0 px-4 py-2 position-relative btn-offset-btn text-decoration-none d-inline-block">
+                                    Shop Now <span class="arrow fw-bold ms-1">&rarr;</span>
+                                </a>
+                                <div class="btn-offset-box"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6: Blog -->
+    <section id="blog" class="position-relative py-5 my-5 text-white">
+        <h1 class="position-absolute start-0 top-0 opacity-25 shadow__text text-white pointer-events-none" style="font-size: clamp(5rem, 13vw, 12rem); margin-top: -1.5rem; margin-left: -2rem;">BLOG</h1>
+        <div class="container-fluid" style="padding-left: clamp(1.5rem, 11.6vw, 10rem);">
+            <div class="row align-items-center g-4">
+                <div class="col-12 col-lg-4 d-flex flex-column justify-content-center align-items-start gap-3">
+                    <h1 class="m-0" style="font-size: clamp(2rem, 3.3vw, 3.5rem);">Blog</h1>
+                    <p class="m-0" style="font-size: clamp(0.85rem, 0.95vw, 1.05rem); max-width: 420px; line-height: 1.6;">
+                        Discover the latest updates, tips, and insights on fashion, lifestyle, and more. Whether you're looking for style inspiration, behind-the-scenes stories, or exclusive sneak peeks of our new collections
+                    </p>
+                    <div class="position-relative mt-2" style="width: fit-content;">
+                        <a href="blog.html" class="btn bg-white text-dark fw-medium rounded-0 px-4 py-2 position-relative btn-offset-btn text-decoration-none d-inline-block">
+                            Learn More <span class="arrow fw-bold ms-1">&rarr;</span>
+                        </a>
+                        <div class="btn-offset-box"></div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-8 overflow-scroll no-scrollbar">
+                    <div class="d-flex gap-4">
+                        <!-- Blog Card 1 -->
+                        <div data-aos="fade-left" data-aos-duration="500" data-aos-delay="400" class="flex-shrink-0 bg-white p-3 text-dark rounded-0 shadow-sm" style="width: clamp(260px, 28.7vw, 360px);">
+                            <img class="w-100 object-fit-cover mb-3" src="assets/images/blog-1.png" alt="Blog 1">
+                            <h2 class="fw-semibold text-dark mb-2" style="font-size: clamp(1.1rem, 1.35vw, 1.4rem);">New Edition Coming Soon</h2>
+                            <img class="mb-2" src="assets/icons/insta-icon.svg" alt="Instagram" style="width: 1.8rem;">
+                            <p class="text-dark small mb-3">Get ready to elevate your style with our latest clothing collection! From trendy designs to comfortable fabrics.</p>
+                            <div>
+                                <a href="blog.html" class="text-dark fw-medium text-decoration-underline small">
+                                    Learn More <span class="ms-1">&rarr;</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Blog Card 2 -->
+                        <div data-aos="fade-left" data-aos-duration="500" data-aos-delay="500" class="flex-shrink-0 bg-white p-3 text-dark rounded-0 shadow-sm" style="width: clamp(260px, 28.7vw, 360px);">
+                            <img class="w-100 object-fit-cover mb-3" src="assets/images/blog-2.png" alt="Blog 2">
+                            <h2 class="fw-semibold text-dark mb-2" style="font-size: clamp(1.1rem, 1.35vw, 1.4rem);">New Color Just Out Now!</h2>
+                            <img class="mb-2" src="assets/icons/insta-icon.svg" alt="Instagram" style="width: 1.8rem;">
+                            <p class="text-dark small mb-3">Get ready to elevate your style with our latest clothing collection! From trendy designs to comfortable fabrics.</p>
+                            <div>
+                                <a href="blog.html" class="text-dark fw-medium text-decoration-underline small">
+                                    Learn More <span class="ms-1">&rarr;</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Blog Card 3 -->
+                        <div data-aos="fade-left" data-aos-duration="500" data-aos-delay="600" class="flex-shrink-0 bg-white p-3 text-dark rounded-0 shadow-sm" style="width: clamp(260px, 28.7vw, 360px);">
+                            <img class="w-100 object-fit-cover mb-3" src="assets/images/blog-3.png" alt="Blog 3">
+                            <h2 class="fw-semibold text-dark mb-2" style="font-size: clamp(1.1rem, 1.35vw, 1.4rem);">Restock All Variant</h2>
+                            <img class="mb-2" src="assets/icons/insta-icon.svg" alt="Instagram" style="width: 1.8rem;">
+                            <p class="text-dark small mb-3">Get ready to elevate your style with our latest clothing collection! From trendy designs to comfortable fabrics.</p>
+                            <div>
+                                <a href="blog.html" class="text-dark fw-medium text-decoration-underline small">
+                                    Learn More <span class="ms-1">&rarr;</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 7: Coming Soon Video -->
+    <section class="position-relative text-white py-5" style="padding-left: clamp(1.5rem, 11.6vw, 10rem); padding-right: clamp(1.5rem, 11.6vw, 10rem);">
+        <h1 class="position-absolute text-text_dark start-0 shadow__text fw-bold pointer-events-none" style="top: 1rem; font-size: clamp(5rem, 13vw, 12rem); z-index: -1;">COMING</h1>
+        <div class="d-flex flex-column gap-3">
+            <div>
+                <h1 data-aos="fade-right" data-aos-duration="500" data-aos-delay="400" class="m-0" style="font-size: clamp(2rem, 3.3vw, 3.5rem);">Coming Soon</h1>
+            </div>
+            <div class="d-flex justify-content-center align-items-center">
+                <div data-aos="fade-zoom-in" data-aos-duration="500" data-aos-delay="500" class="w-100 d-flex justify-content-center">
+                    <video id="myVideo" class="w-100 object-fit-cover shadow" style="max-width: 1000px; max-height: 550px;" autoplay muted loop>
+                        <source id="mp4_src" src="assets/videos/trailer.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+        </div>
+        <h1 class="position-absolute text-text_dark end-0 shadow__text fw-bold pointer-events-none" style="bottom: -2rem; font-size: clamp(5rem, 13vw, 12rem); z-index: -1;">SOON</h1>
+    </section>
+
+    <!-- Footer -->
+    <footer class="w-100 mt-5">
+        <!-- Top Banner -->
+        <div class="bg-white py-4 d-flex flex-column flex-sm-row justify-content-between align-items-center gap-3" style="padding-left: clamp(1.5rem, 11.6vw, 10rem); padding-right: clamp(1.5rem, 11.6vw, 10rem);">
+            <h2 data-aos="fade-right" data-aos-duration="500" data-aos-delay="200" class="text-dark fw-bold text-center text-sm-start m-0" style="font-size: clamp(1.2rem, 1.8vw, 1.9rem); max-width: 400px;">
+                Register Now for News and Special Offer
+            </h2>
+            <div data-aos="fade-right" data-aos-duration="500" data-aos-delay="350" class="position-relative" style="width: fit-content;">
+                <a href="register.html" class="btn bg-black text-white fw-medium rounded-0 px-4 py-2 position-relative btn-offset-btn text-decoration-none d-inline-block">
+                    Register Now
+                </a>
+                <div class="btn-offset-black-box"></div>
+            </div>
+        </div>
+
+        <!-- Links Columns -->
+        <div class="py-5" style="padding-left: clamp(1.5rem, 11.6vw, 10rem); padding-right: clamp(1.5rem, 11.6vw, 10rem);">
+            <div class="row gy-4">
+                <div data-aos="fade-up" data-aos-duration="500" data-aos-delay="400" class="col-6 col-md-2">
+                    <ul class="d-flex flex-column gap-2 text-white small">
+                        <li class="fw-semibold mb-1 fs-6">Treadwear</li>
+                        <li><a href="location.html" class="text-white text-decoration-none opacity-75">Location</a></li>
+                        <li onclick="togglePopup(true)" role="button" class="opacity-75">About Us</li>
+                        <li onclick="togglePopup(true)" role="button" class="opacity-75">Contact Us</li>
+                    </ul>
+                </div>
+                <div data-aos="fade-up" data-aos-duration="500" data-aos-delay="500" class="col-6 col-md-2">
+                    <ul class="d-flex flex-column gap-2 text-white small">
+                        <li class="fw-semibold mb-1 fs-6">Help</li>
+                        <li onclick="togglePopup(true)" role="button" class="opacity-75">FAQ</li>
+                        <li onclick="togglePopup(true)" role="button" class="opacity-75">Payment</li>
+                        <li onclick="togglePopup(true)" role="button" class="opacity-75">Privacy and Policy</li>
+                    </ul>
+                </div>
+                <div data-aos="fade-up" data-aos-duration="500" data-aos-delay="600" class="col-6 col-md-2">
+                    <ul class="d-flex flex-column gap-2 text-white small">
+                        <li class="fw-semibold mb-1 fs-6">Customer</li>
+                        <li onclick="togglePopup(true)" role="button" class="opacity-75">Voucher</li>
+                        <li onclick="togglePopup(true)" role="button" class="opacity-75">Order Track</li>
+                    </ul>
+                </div>
+                <div data-aos="fade-up" data-aos-duration="500" data-aos-delay="700" class="col-6 col-md-2">
+                    <ul class="d-flex flex-column gap-2 text-white small">
+                        <li class="fw-semibold mb-1 fs-6">Products</li>
+                        <li onclick="togglePopup(true)" role="button" class="opacity-75">Sale</li>
+                        <li><a href="collection.html" class="text-white text-decoration-none opacity-75">New Collections</a></li>
+                    </ul>
+                </div>
+                <div data-aos="fade-up" data-aos-duration="500" data-aos-delay="800" class="col-12 col-md-4 d-flex flex-column align-items-center align-items-md-start gap-2">
+                    <a href="index.html" class="text-decoration-none text-white"><h1 class="logo fs-4 m-0">Treadwear.co</h1></a>
+                    <h2 class="fw-semibold fs-6 m-0">Follow Us</h2>
+                    <div class="d-flex align-items-center gap-3 mt-1">
+                        <!-- Instagram -->
+                        <a href="#" class="text-white">
+                            <i class="bi bi-instagram fs-4"></i>
+                        </a>
+                        <!-- Facebook -->
+                        <a href="#" class="text-white">
+                            <i class="bi bi-facebook fs-4"></i>
+                        </a>
+                        <!-- YouTube -->
+                        <a href="#" class="text-white">
+                            <i class="bi bi-youtube fs-4"></i>
+                        </a>
+                        <!-- TikTok -->
+                        <a href="#" class="text-white">
+                            <i class="bi bi-tiktok fs-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    </div>
+
+    <!-- Feature Popup Modal -->
+    <div id="popup" class="position-fixed top-0 start-0 w-100 h-100 d-none justify-content-center align-items-center" style="background-color: rgba(0,0,0,0.65); z-index: 2000;" onclick="togglePopup(false)">
+        <div class="bg-black text-center p-4 rounded-3 shadow-lg d-flex flex-column align-items-center" style="max-width: 360px;" onclick="event.stopPropagation()">
+            <img src="assets/icons/gear-512.png" alt="Settings" class="gear-spin mb-3" style="width: 4rem;">
+            <h2 class="text-white fs-5 fw-bold mb-2">This feature is under development now</h2>
+            <p class="text-white-50 small mb-3">Sorry for the inconvenience</p>
+            <button onclick="togglePopup(false)" class="btn btn-danger btn-sm px-4 rounded-2">Close</button>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+        function togglePopup(show) {
+            const popup = document.getElementById('popup');
+            const body = document.body;
+            if (show) {
+                popup.classList.remove('d-none');
+                popup.classList.add('d-flex');
+                body.style.overflow = 'hidden';
+            } else {
+                popup.classList.add('d-none');
+                popup.classList.remove('d-flex');
+                body.style.overflow = '';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const vid = document.getElementById("myVideo");
+            if (vid) vid.load();
+
+            const sidebar = document.getElementById('sidebar');
+            const body = document.getElementById('body');
+            const nav = document.getElementById('nav');
+            const openButton = document.getElementById('hamburger');
+            const closeButton = document.getElementById('cross');
+
+            if (openButton && closeButton && sidebar) {
+                openButton.addEventListener('click', () => {
+                    sidebar.classList.remove('slide-out-active');
+                    sidebar.classList.add('slide-in-active');
+                    body.classList.add('overflow-y-hidden');
+                    if (nav) nav.classList.remove('pointer-events-none');
+                });
+              
+                closeButton.addEventListener('click', () => {
+                    sidebar.classList.remove('slide-in-active');
+                    sidebar.classList.add('slide-out-active');
+                    body.classList.remove('overflow-y-hidden');
+                    if (nav) nav.classList.add('pointer-events-none'); 
+                });
+            }
+
+            const slider = document.getElementById('sliderContainer');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+                  
+            if (slider && prevBtn && nextBtn) {
+                const scrollStep = 280;
+                nextBtn.addEventListener('click', () => {
+                    slider.scrollBy({ left: scrollStep, behavior: 'smooth' });
+                });
+                prevBtn.addEventListener('click', () => {
+                    slider.scrollBy({ left: -scrollStep, behavior: 'smooth' });
+                });
+            }
+        });
+    </script>
+    <script>
+        AOS.init();
+    </script>
+</body>
+</html>

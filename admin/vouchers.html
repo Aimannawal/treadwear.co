@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vouchers - Treadwear Admin</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Local Fonts and Custom Styles -->
+    <link rel="stylesheet" href="../css/font.css">
+    <link rel="stylesheet" href="../css/style.css">
+
+</head>
+<body class="admin-body">
+
+    <!-- Backdrop for Mobile Sidebar -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" onclick="toggleSidebar(false)"></div>
+
+    <!-- Admin Sidebar -->
+    <aside id="adminSidebar" class="admin-sidebar">
+        <div class="px-4 py-4 border-bottom border-secondary border-opacity-25 d-flex justify-content-between align-items-center">
+            <div>
+                <a href="../index.html" class="text-decoration-none">
+                    <h1 class="logo text-white m-0" style="font-size: 1.3rem;">Treadwear.co</h1>
+                </a>
+            </div>
+            <button class="btn btn-sm text-secondary d-lg-none" onclick="toggleSidebar(false)">
+                <i class="bi bi-x-lg fs-5"></i>
+            </button>
+        </div>
+
+        <div class="px-3 py-3 flex-grow-1 overflow-y-auto no-scrollbar">
+            <div class="small text-secondary text-uppercase fw-semibold px-2 mb-2" style="font-size: 0.7rem;">Main Menu</div>
+            <nav class="d-flex flex-column gap-1">
+                <a href="index.html" class="nav-link-admin">
+                    <i class="bi bi-grid-1x2-fill"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="products.html" class="nav-link-admin">
+                    <i class="bi bi-box-seam-fill"></i>
+                    <span>Products</span>
+                </a>
+                <a href="orders.html" class="nav-link-admin">
+                    <i class="bi bi-bag-check-fill"></i>
+                    <span>Orders</span>
+                </a>
+                <a href="customers.html" class="nav-link-admin">
+                    <i class="bi bi-people-fill"></i>
+                    <span>Customers</span>
+                </a>
+                <a href="blog.html" class="nav-link-admin">
+                    <i class="bi bi-journal-richtext"></i>
+                    <span>Blog & Lookbook</span>
+                </a>
+                <a href="vouchers.html" class="nav-link-admin active">
+                    <i class="bi bi-ticket-perforated-fill"></i>
+                    <span>Vouchers</span>
+                </a>
+
+                <div class="small text-secondary text-uppercase fw-semibold px-2 mt-3 mb-2" style="font-size: 0.7rem;">System</div>
+                <a href="settings.html" class="nav-link-admin">
+                    <i class="bi bi-gear-fill"></i>
+                    <span>Store Settings</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="p-3 border-top border-secondary border-opacity-25 bg-black bg-opacity-25">
+            <a href="../index.html" class="btn btn-outline-light btn-sm w-100 d-flex justify-content-center align-items-center gap-2 mb-3 py-2 rounded-0">
+                <i class="bi bi-box-arrow-up-right"></i>
+                <span class="small fw-medium">View Live Store</span>
+            </a>
+
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                    <img src="../assets/images/reviewer-1.png" alt="Admin" class="rounded-circle" style="width: 34px; height: 34px; object-fit: cover;">
+                    <div style="line-height: 1.2;">
+                        <div class="small fw-semibold text-white">Rick Atsley</div>
+                        <div class="text-secondary" style="font-size: 0.72rem;">Admin</div>
+                    </div>
+                </div>
+                <a href="../login.html" class="text-secondary p-1" title="Sign Out">
+                    <i class="bi bi-box-arrow-right fs-5"></i>
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <main class="admin-main">
+        <header class="d-flex justify-content-between align-items-center pb-3 mb-4 border-bottom border-secondary border-opacity-25 flex-wrap gap-3">
+            <div class="d-flex align-items-center gap-3">
+                <button class="btn btn-outline-light btn-sm d-lg-none" onclick="toggleSidebar(true)">
+                    <i class="bi bi-list fs-5"></i>
+                </button>
+                <div>
+                    <h1 class="h3 fw-bold text-white m-0" style="font-family: 'Bebas Neue', sans-serif;">PROMOTIONS & VOUCHERS</h1>
+                    <p class="text-secondary small m-0">Discount codes, flash sales, and cart incentives</p>
+                </div>
+            </div>
+
+            <button class="btn btn-light btn-sm rounded-0 fw-medium d-flex align-items-center gap-2" data-bs-toggle="modal" data-bs-target="#addVoucherModal">
+                <i class="bi bi-plus-lg"></i>
+                <span>Create Voucher</span>
+            </button>
+        </header>
+
+        <div class="admin-card">
+            <div class="table-responsive">
+                <table class="table table-dark-custom align-middle">
+                    <thead>
+                        <tr>
+                            <th>Coupon Code</th>
+                            <th>Discount</th>
+                            <th>Usage</th>
+                            <th>Min. Spend</th>
+                            <th>Expiry</th>
+                            <th>Status</th>
+                            <th class="text-end">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="voucherTableBody">
+                        <tr>
+                            <td><span class="fw-bold font-monospace text-white px-2 py-1 bg-black rounded border border-secondary">TREADWEAR20</span></td>
+                            <td class="fw-semibold text-white">20% OFF</td>
+                            <td>184 times</td>
+                            <td>Rp 250.000</td>
+                            <td class="small opacity-75">31 Dec 2026</td>
+                            <td><span class="badge bg-secondary bg-opacity-25 text-white fw-normal font-monospace">Active</span></td>
+                            <td class="text-end">
+                                <button class="btn btn-sm btn-outline-secondary text-secondary" onclick="this.closest('tr').remove();"><i class="bi bi-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="fw-bold font-monospace text-white px-2 py-1 bg-black rounded border border-secondary">STREETSTYLE50</span></td>
+                            <td class="fw-semibold text-white">Rp 50.000 Flat</td>
+                            <td>92 times</td>
+                            <td>Rp 300.000</td>
+                            <td class="small opacity-75">15 Nov 2026</td>
+                            <td><span class="badge bg-secondary bg-opacity-25 text-white fw-normal font-monospace">Active</span></td>
+                            <td class="text-end">
+                                <button class="btn btn-sm btn-outline-secondary text-secondary" onclick="this.closest('tr').remove();"><i class="bi bi-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="fw-bold font-monospace text-white px-2 py-1 bg-black rounded border border-secondary">FREESHIP</span></td>
+                            <td class="fw-semibold text-white">Free Delivery</td>
+                            <td>312 times</td>
+                            <td>Rp 150.000</td>
+                            <td class="small opacity-75">Ongoing</td>
+                            <td><span class="badge bg-secondary bg-opacity-25 text-white fw-normal font-monospace">Active</span></td>
+                            <td class="text-end">
+                                <button class="btn btn-sm btn-outline-secondary text-secondary" onclick="this.closest('tr').remove();"><i class="bi bi-trash"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Create Voucher Modal -->
+    <div class="modal fade" id="addVoucherModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-content-dark">
+                <div class="modal-header border-secondary border-opacity-25">
+                    <h5 class="modal-title fw-semibold text-white">Create Promotional Voucher</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <form onsubmit="handleAddNewVoucher(event)">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label small text-secondary">Coupon Code (Uppercase)</label>
+                            <input type="text" id="newVoucherCode" class="form-control form-control-dark font-monospace text-uppercase" placeholder="e.g. DROP2026" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small text-secondary">Discount Value</label>
+                            <input type="text" id="newVoucherDiscount" class="form-control form-control-dark" placeholder="e.g. 25% OFF or Rp 30.000" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small text-secondary">Minimum Order (Rp)</label>
+                            <input type="number" id="newVoucherMinSpend" class="form-control form-control-dark" placeholder="200000" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-secondary border-opacity-25">
+                        <button type="button" class="btn btn-outline-light rounded-0" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-light rounded-0 fw-medium">Create Voucher</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <script>
+        function toggleSidebar(open) {
+            const sidebar = document.getElementById('adminSidebar');
+            const backdrop = document.getElementById('sidebarBackdrop');
+            if (open) {
+                sidebar.classList.add('show');
+                backdrop.classList.add('show');
+            } else {
+                sidebar.classList.remove('show');
+                backdrop.classList.remove('show');
+            }
+        }
+
+        function handleAddNewVoucher(e) {
+            e.preventDefault();
+            const code = document.getElementById('newVoucherCode').value.toUpperCase();
+            const discount = document.getElementById('newVoucherDiscount').value;
+            const minSpend = parseInt(document.getElementById('newVoucherMinSpend').value) || 0;
+
+            const tbody = document.getElementById('voucherTableBody');
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td><span class="fw-bold font-monospace text-white px-2 py-1 bg-black rounded border border-secondary">${code}</span></td>
+                <td class="fw-semibold text-white">${discount}</td>
+                <td>0 times</td>
+                <td>Rp ${minSpend.toLocaleString('id-ID')}</td>
+                <td class="small opacity-75">30 Days</td>
+                <td><span class="badge bg-secondary bg-opacity-25 text-white fw-normal font-monospace">Active</span></td>
+                <td class="text-end">
+                    <button class="btn btn-sm btn-outline-secondary text-secondary" onclick="this.closest('tr').remove();"><i class="bi bi-trash"></i></button>
+                </td>
+            `;
+            tbody.prepend(tr);
+
+            const modal = bootstrap.Modal.getInstance(document.getElementById('addVoucherModal'));
+            if (modal) modal.hide();
+        }
+    </script>
+</body>
+</html>
